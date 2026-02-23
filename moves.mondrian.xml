@@ -1,0 +1,76 @@
+<Schema name="New Schema1">
+  <Cube name="New Cube 0" cache="true" enabled="true">
+    <Table name="movementfact" schema="ol_olap" alias="">
+    </Table>
+    <Dimension type="TimeDimension" foreignKey="weekdate" name="Tiempo">
+      <Hierarchy name="Tiempo" hasAll="true" primaryKey="date_date">
+        <Table name="timedim" schema="ol_olap" alias="">
+        </Table>
+        <Level name="Years" column="date_year" type="String" uniqueMembers="false" levelType="TimeYears" hideMemberIf="Never">
+        </Level>
+        <Level name="Quarter" column="date_quarter" type="Integer" uniqueMembers="false" levelType="TimeQuarters" hideMemberIf="Never">
+        </Level>
+        <Level name="Month" column="date_month" nameColumn="date_month_name" type="Integer" uniqueMembers="false" levelType="TimeMonths" hideMemberIf="Never">
+        </Level>
+        <Level name="Day" column="date_date" type="Date" uniqueMembers="true" levelType="TimeDays" hideMemberIf="Never">
+        </Level>
+      </Hierarchy>
+    </Dimension>
+    <Dimension type="StandardDimension" foreignKey="cust_id" name="Customer">
+      <Hierarchy name="Customer" hasAll="true" primaryKey="cust_id">
+        <Table name="customerdim" schema="ol_olap">
+        </Table>
+        <Level name="Region" column="cust_region" type="String" uniqueMembers="true" levelType="Regular" hideMemberIf="Never">
+        </Level>
+        <Level name="State" column="cust_state" type="String" uniqueMembers="true" levelType="Regular">
+        </Level>
+      </Hierarchy>
+    </Dimension>
+    <Dimension type="StandardDimension" foreignKey="movetype_id" name="Move Type">
+      <Hierarchy name="Move Type" hasAll="true" primaryKey="movetype_id">
+        <Table name="movetypedim" schema="ol_olap" alias="">
+        </Table>
+        <Level name="Move Type" column="move_type_desc" type="String" uniqueMembers="true" levelType="Regular">
+        </Level>
+      </Hierarchy>
+    </Dimension>
+    <Dimension type="StandardDimension" foreignKey="triptype_id" name="Tryp Type">
+      <Hierarchy name="Tryp Type" hasAll="true" primaryKey="triptype_id">
+        <Table name="triptypedim" schema="ol_olap" alias="">
+        </Table>
+        <Level name="Trip Type" column="trip_desc" type="String" uniqueMembers="true" levelType="Regular" hideMemberIf="Never">
+        </Level>
+      </Hierarchy>
+    </Dimension>
+    <Dimension type="StandardDimension" foreignKey="terminal_id" name="Terminal">
+      <Hierarchy name="terminal" hasAll="true" primaryKey="terminal_id">
+        <Table name="terminaldim" schema="ol_olap" alias="">
+        </Table>
+        <Level name="Terminal" column="terminal_name" type="String" uniqueMembers="true" levelType="Regular" hideMemberIf="Never">
+        </Level>
+      </Hierarchy>
+    </Dimension>
+    <Dimension type="StandardDimension" foreignKey="order_number" name="Order">
+      <Hierarchy name="Order" hasAll="true">
+        <Table name="movementfact" schema="ol_olap" alias="">
+        </Table>
+        <Level name="Order #" column="order_number" type="String" uniqueMembers="true" levelType="Regular">
+        </Level>
+      </Hierarchy>
+    </Dimension>
+    <Measure name="Millas" column="miles" datatype="Integer" formatString="#,##0" aggregator="sum" visible="true">
+    </Measure>
+    <Measure name="Millas Cargadas" column="loaded_miles" datatype="Integer" formatString="#,##0" aggregator="sum" visible="true">
+    </Measure>
+    <Measure name="Millas Vacias" column="empty_miles" datatype="Integer" formatString="#,##0" aggregator="sum" visible="true">
+    </Measure>
+    <Measure name="Gross Revenue" column="gross_rev" datatype="Integer" formatString="#,##0" aggregator="sum" visible="true">
+    </Measure>
+    <Measure name="Gross Pay" column="gross_pay" datatype="Integer" formatString="#,##0" aggregator="sum" visible="true">
+    </Measure>
+    <Measure name="Stops" column="stop_count" datatype="Integer" formatString="#,##0" aggregator="sum" visible="true">
+    </Measure>
+    <Measure name="Late Stops" column="late_stop_count" datatype="Integer" formatString="#,##0" aggregator="sum" visible="true">
+    </Measure>
+  </Cube>
+</Schema>

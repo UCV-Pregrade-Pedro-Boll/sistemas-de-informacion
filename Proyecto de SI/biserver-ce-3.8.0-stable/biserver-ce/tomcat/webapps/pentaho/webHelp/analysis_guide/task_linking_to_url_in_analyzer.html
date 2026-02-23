@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en-us" xml:lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2010"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2010"/>
+<meta name="DC.Type" content="task"/>
+<meta name="DC.Title" content="Creating Hyperlinks to a URL"/>
+<meta name="DC.Relation" scheme="URI" content="../puc_user_guide/task_creating_analyzer_report.html"/>
+<meta name="DC.Creator" content="Marina Baker"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="task_linking_to_url_in_analyzer"/>
+<link rel="stylesheet" type="text/css" href="../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../pentaho.css"/>
+<title>Creating Hyperlinks to a URL</title>
+</head>
+<body id="task_linking_to_url_in_analyzer"><a name="task_linking_to_url_in_analyzer"><!-- --></a>
+
+
+    <h1 class="topictitle1">Creating Hyperlinks to a URL </h1>
+
+    
+    <div>
+        <div class="section">
+            <p>This feature allows you to create hyperlinks in an Analyzer report that will link to
+                a URL for system to system linking, for example.</p>
+
+            <p>The instructions below show you how to create hyperlinks to a URL. You must adjust
+                the instructions to work with your own data.</p>
+
+        </div>
+
+        <ol>
+            <li class="stepexpand">
+                <span>Create a simple Analyzer report.</span>
+            </li>
+
+            <li class="stepexpand">
+                <span>Select a level header (dimension), right-click, and choose <strong>Hyperlink</strong>. In
+                    the example below, <strong>Years</strong> is the level header/dimension; 2003, 2004, and
+                    2005 are the members of the Years dimension.</span>
+                 <a name="task_linking_to_url_in_analyzer__image_e5e03bd0-d7c3-4f47-8d18-a8522210d078"><!-- --></a><img id="task_linking_to_url_in_analyzer__image_e5e03bd0-d7c3-4f47-8d18-a8522210d078" src="images/hyperlink_on_analyzer_2.png"/>
+                 
+                    <div class="note"><span class="notetitle">Note:</span> Hyperlink capability is available on level headers/dimensions
+                        only.</div>
+
+                
+                 The <strong>Link on (<em>Name of Header Level</em>)</strong> appears.
+            </li>
+
+            <li class="stepexpand">
+                <span>Click <strong>Enable Link</strong> to activate the hyperlink feature.</span>
+                 
+                    <p>You are not creating a hyperlink to the header/dimension but rather to the
+                        members under the header level. You can disable linking at any time by
+                        clearing the Enable Link checkbox.</p>
+
+                
+            </li>
+
+            <li class="stepexpand">
+                <span>Click the down arrow next to <strong>Link to</strong> and choose <strong>URL</strong>.</span>
+                 The <strong>Link on <em>Header Level Name</em></strong> appears. 
+            </li>
+
+            <li class="stepexpand">
+                <span>Enter the URL path. You must use the {<em>ParameterNameInsideCurlyBraces</em>}
+                    format to pass a parameter in your URL as shown in the example below where {<strong>Years</strong>} is the parameter name:</span>
+                 
+                    <pre class="codeblock">http://www.google.com/search?query={Years}</pre>
+
+                
+                 
+                    <p>You can also define how hyperlink content will display (Open in <strong>New
+                            Tab</strong>, <strong>Window</strong>, <strong>Current Window</strong>). Finally, you can enter a
+                        tool tip that displays when users hover over the hyperlinks.</p>
+
+                
+            </li>
+
+            <li class="stepexpand">
+                <span>Click <strong>OK</strong> to return to your report.</span>
+                 Hyperlinks appear in your Analyzer report. Click on the links to make
+                    sure the content associated with them appears correctly. <p><a name="task_linking_to_url_in_analyzer__image_39e1dbfc-b89d-4615-8107-127b7e5dfef8"><!-- --></a><img id="task_linking_to_url_in_analyzer__image_39e1dbfc-b89d-4615-8107-127b7e5dfef8" src="images/link_to_url.png"/></p>
+
+            </li>
+
+        </ol>
+
+    </div>
+
+<div>
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a href="../puc_user_guide/task_creating_analyzer_report.html">Creating a New Analyzer Report</a></div>
+</div>
+</div>
+
+</body>
+</html>

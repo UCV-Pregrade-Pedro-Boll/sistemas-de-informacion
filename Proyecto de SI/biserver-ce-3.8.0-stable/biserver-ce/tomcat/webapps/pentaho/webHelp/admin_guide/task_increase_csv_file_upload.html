@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en-us" xml:lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2010"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2010"/>
+<meta name="DC.Type" content="task"/>
+<meta name="DC.Title" content="Increasing the CSV File Upload Limit"/>
+<meta name="DC.Relation" scheme="URI" content="../admin_guide/task_creating_csv_ds_admin.html"/>
+<meta name="DC.Creator" content="Marina Baker"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="task_increase_csv_file_upload"/>
+<link rel="stylesheet" type="text/css" href="../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../pentaho.css"/>
+<title>Increasing the CSV File Upload Limit</title>
+</head>
+<body id="task_increase_csv_file_upload"><a name="task_increase_csv_file_upload"><!-- --></a>
+
+
+    <h1 class="topictitle1">Increasing the CSV File Upload Limit</h1>
+
+    
+    <div>
+        <div class="section">
+            <p>Follow the instructions below if you need to increase the size of the upload limit
+                associated with CSV files.</p>
+
+        </div>
+
+        <ol>
+            <li class="stepexpand">
+                <span>Go to <samp class="codeph">...\biserver-ee\pentaho-solutions\system</samp> and open the <strong>pentaho.xml</strong> file </span>
+            </li>
+
+            <li class="stepexpand">
+                <span>Edit the XML as needed; (sizes are measured in bytes):</span>
+                 
+                    <pre class="codeblock">&lt;file-upload-defaults&gt;
+      &lt;relative-path&gt;/system/metadata/csvfiles/&lt;/relative-path&gt;
+
+      &lt;!-- max-file-limit is the maximum file size, in bytes, to allow to be uploaded to the server --&gt;
+      &lt;max-file-limit&gt;10000000&lt;/max-file-limit&gt;
+
+      &lt;!-- max-folder-limit is the maximum combined size of all files in the upload folder, in bytes. --&gt;
+      &lt;max-folder-limit&gt;500000000&lt;/max-folder-limit&gt;
+
+&lt;/file-upload-defaults&gt;</pre>
+
+                
+            </li>
+
+            <li class="stepexpand">
+                <span>Save your changes to the file. </span>
+            </li>
+
+            <li class="stepexpand">
+                <span>In the <strong>Pentaho User Console</strong>, go to <strong>Tools</strong> -&gt; <strong>Refresh System
+                        Settings</strong> to ensure that the change is implemented.</span>
+            </li>
+
+        </ol>
+
+    </div>
+
+<div>
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a href="../admin_guide/task_creating_csv_ds_admin.html">Creating a CSV Data Source in the Pentaho User Console</a></div>
+</div>
+</div>
+
+</body>
+</html>

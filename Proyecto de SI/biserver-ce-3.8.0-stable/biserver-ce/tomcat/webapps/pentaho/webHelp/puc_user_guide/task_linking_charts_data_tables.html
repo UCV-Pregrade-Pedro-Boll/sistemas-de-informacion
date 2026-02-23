@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en-us" xml:lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2010"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2010"/>
+<meta name="DC.Type" content="task"/>
+<meta name="DC.Title" content="Linking Charts and Data Tables"/>
+<meta name="DC.Relation" scheme="URI" content="concept_linking_to_content.html"/>
+<meta name="DC.Creator" content="Marina Baker"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="task_linking_charts_data_tables"/>
+<link rel="stylesheet" type="text/css" href="../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../pentaho.css"/>
+<title>Linking Charts and Data Tables</title>
+</head>
+<body id="task_linking_charts_data_tables"><a name="task_linking_charts_data_tables"><!-- --></a>
+
+
+    <h1 class="topictitle1">Linking Charts and Data Tables</h1>
+
+    
+    <div>
+        <div class="section">
+            <p>Below are general instructions for linking charts and data tables in a dashboard.
+                This is just an example. You must adjust the instructions when working with your own
+                data. </p>
+
+        </div>
+
+        <ol>
+            <li class="stepexpand">
+                <span>Create a simple dashboard that contains a chart and a data table. At this
+                    point, none of the content has been linked and you have a "static"
+                    dashboard.</span>
+                 
+                    <p><a name="task_linking_charts_data_tables__image_7aa09234-3488-49fb-a6ee-ff36119fa76e"><!-- --></a><img id="task_linking_charts_data_tables__image_7aa09234-3488-49fb-a6ee-ff36119fa76e" src="images/48_simple_dshbrd_sample.png"/></p>
+
+                
+                 
+                    <p>Notice the pie chart in the example above. You want dashboard consumers to
+                        click a slice (NA, APAC, Japan, EMEA) and have the data table on the right
+                        update with the values associated with that slice exclusively. For example,
+                        if a report consumer clicks the EMEA slice, the data table will display
+                        values associated with EMEA and nothing else. To get the correct filter
+                        display, you must first create a parameterized query that drives the content
+                        in the data table. </p>
+
+                
+            </li>
+
+            <li class="stepexpand">
+                <span>Add a parameterized condition to the query for the data table by specifying a
+                    parameter name in curly braces in the <strong>Value</strong>text box; then, provide a
+                    default value for that parameter in the <strong>Default</strong> text box. In the example
+                    below, a parameter called <strong>TERRITORY</strong> with a default value of <strong>NA</strong> has
+                    been created. </span>
+                 
+                    <div class="note"><span class="notetitle">Note:</span> Parameterizing a query, as described here, allows you to pass
+                        values dynamically and update the chart based on events triggered by other
+                        elements of the dashboard such as a user selecting an item from a filter
+                        control or following links defined in content associated with another panel
+                        in the dashboard.</div>
+
+                
+                 
+                    <p><a name="task_linking_charts_data_tables__image_2a2bb1fc-1abf-4064-94a9-09feffdda617"><!-- --></a><img id="task_linking_charts_data_tables__image_2a2bb1fc-1abf-4064-94a9-09feffdda617" src="images/49_filterparm_sample.png"/></p>
+
+                
+                 
+                    <p>In the Pentaho User Console, click the data table and examine its available
+                        parameters. In the example below, there is an available parameter called <strong>TERRITORY</strong> with a default source value of NA (North America). There
+                        are no more other sources that control the TERRITORY parameter. </p>
+
+                    <p><a name="task_linking_charts_data_tables__image_924608b8-f47c-452b-948a-d7c6ec064054"><!-- --></a><img id="task_linking_charts_data_tables__image_924608b8-f47c-452b-948a-d7c6ec064054" src="images/50_parm_in_puc_sample.png"/></p>
+
+                
+            </li>
+
+            <li class="stepexpand">
+                <span>To enable content linking, select the chart. Click the <strong>Content Linking</strong>
+                    tab then click the check box next to the field name you want enabled for content
+                    linking. Click <strong>Apply</strong>.</span>
+                 
+                    <p><a name="task_linking_charts_data_tables__image_ed1877d3-e809-44b1-9feb-c9c66219adb9"><!-- --></a><img id="task_linking_charts_data_tables__image_ed1877d3-e809-44b1-9feb-c9c66219adb9" src="images/51_enable_content_linking.png"/></p>
+
+                
+                 
+                    <p>This step enables content linking on the chart series; in this example, the
+                        chart series is <strong>Territory</strong>. When you enable content linking on a chart
+                        series, you make the series value available as a source of parameters for
+                        content in other dashboard panels. </p>
+
+                
+            </li>
+
+            <li class="stepexpand">
+                <span>Click the data table to display the available parameter, then click the down
+                    arrow, (in the <strong>Source</strong> text box), to display a new source for the
+                    parameter. Select the new source. In the example below, the new source is <strong>Orders Pie Chart - Territory</strong>. Click <strong>Apply</strong>. </span>
+                 <a name="task_linking_charts_data_tables__image_06c37f1d-b37c-4d2c-bab9-fffc4fc2e165"><!-- --></a><img id="task_linking_charts_data_tables__image_06c37f1d-b37c-4d2c-bab9-fffc4fc2e165" src="images/54_parm_value_for_linking.png"/>
+                 
+                    <p>The new source for the parameter corresponds to the title of the dashboard
+                        panel that contains the chart as shown in the example above. This new source
+                        will now drive the display in the data table.</p>
+
+                
+            </li>
+
+            <li class="stepexpand">
+                <span>Save your dashboard. See <a href="task_saving_your_dashboard.html#saving_your_dashboard">Saving Your Dashboard</a>.</span>
+            </li>
+
+        </ol>
+
+        <div class="section">
+            <p>When users click a pie slice or bar in a chart, the data table displays content
+                associated with that specific pie slice or bar. </p>
+
+        </div>
+
+    </div>
+
+<div>
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a href="concept_linking_to_content.html">Using Content Linking to Create Interactive Dashboards</a></div>
+</div>
+</div>
+
+</body>
+</html>

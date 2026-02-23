@@ -1,0 +1,266 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en-us" xml:lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2010"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2010"/>
+<meta name="DC.Type" content="task"/>
+<meta name="DC.Title" content="Adding Data to Your Chart"/>
+<meta name="DC.Relation" scheme="URI" content="task_creating_a_dashboard.html"/>
+<meta name="DC.Creator" content="Marina Baker"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="task_adding_data_to_charts"/>
+<link rel="stylesheet" type="text/css" href="../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../pentaho.css"/>
+<title>Adding Data to Your Chart</title>
+</head>
+<body id="task_adding_data_to_charts"><a name="task_adding_data_to_charts"><!-- --></a>
+
+
+    <h1 class="topictitle1">Adding Data to Your Chart</h1>
+
+    
+    <div>
+        <div class="section">
+            <p>Before you can start creating a chart you must select a data source that contains the
+                data you want to use. You must then define the data that will be displayed in the
+                chart.</p>
+
+            <div class="note"><span class="notetitle">Note:</span> If you are unsure what chart type is best for displaying your data,
+                see <a href="concept_working_with_charts.html">Choosing the Correct
+                    Chart Type</a> for more information.</div>
+
+            <p> Follow the instructions below to add data to your chart: </p>
+
+        </div>
+
+        <ol>
+            <li class="stepexpand">
+                <span>In the Dashboard, choose a dashboard panel and click <img src="images/select_content_type.png"/> (Insert) and select <strong>Chart</strong>.</span>
+                 The <strong>Select a Data Source</strong> dialog box appears.
+            </li>
+
+            <li class="stepexpand">
+                <span>Select the data source from the list of available choices. The data source
+                    contains the content you want to display in your chart.</span>
+                 The <strong>Query Editor</strong> appears.
+            </li>
+
+            <li class="stepexpand">
+                <span>The Query Editor allows you to retrieve dynamic data from a database for
+                    display in a chart. Defining your query is the first step in ensuring that the
+                    correct data is selected. In the Query Editor, click (+) next to a category name
+                    to display its associated table columns. </span>
+            </li>
+
+            <li class="stepexpand">
+                <span>Click the small yellow arrow to place the column name under <strong>Selected
+                        Columns</strong>. In the example below, the <strong>Customernumber</strong> column has been
+                    selected and moved under Selected Columns. Notice that the column names appear
+                    under Selected Columns. Continue adding columns as needed.</span>
+                 
+                    <img src="images/06_mql_select_columns.png"/>
+                
+            </li>
+
+            <li class="stepexpand">
+                <span>Now add the <strong>Conditions</strong>; these are your constraints that filter what you
+                    are selecting. You can add multiple conditions. In the example below, the search
+                    is limited to customer numbers.</span>
+                 
+                    <img src="images/07_mql_where_clause.png"/>
+                
+                 Under <strong>Combine</strong>, you can select your constraint (and, or, and not, or
+                    not) from the drop-down list. Under <strong>Comparisons</strong> you can click the
+                    drop-down list to display options for comparisons, =, &lt;, &gt;, and so on; (for
+                    example, where the customer number is <em>equal</em> to 144 <em>or</em> 145). You
+                    can also select an aggregation type from the drop-down list for table columns
+                    that contain numeric data. The table below contains a definition for each
+                    aggregate type: 
+<div class="tablenoborder"><table cellpadding="4" cellspacing="0" summary="" frame="border" border="1" rules="all">
+                            <thead align="left">
+                                <tr>
+                                    <th class="cellrowborder" valign="top" id="d958e120">Aggregate Type</th>
+
+                                    <th class="cellrowborder" valign="top" id="d958e123">Description</th>
+
+                                </tr>
+
+                            </thead>
+
+                            <tbody>
+                                <tr>
+                                    <td class="cellrowborder" valign="top" headers="d958e120 d958e123 ">SUM</td>
+
+                                    <td class="cellrowborder" valign="top" headers="d958e120 d958e123 ">Sums a column's values </td>
+
+                                </tr>
+
+                                <tr>
+                                    <td class="cellrowborder" valign="top" headers="d958e120 d958e123 ">COUNT</td>
+
+                                    <td class="cellrowborder" valign="top" headers="d958e120 d958e123 ">Counts a column's values </td>
+
+                                </tr>
+
+                                <tr>
+                                    <td class="cellrowborder" valign="top" headers="d958e120 d958e123 ">AVG</td>
+
+                                    <td class="cellrowborder" valign="top" headers="d958e120 d958e123 ">Averages a column's values</td>
+
+                                </tr>
+
+                                <tr>
+                                    <td class="cellrowborder" valign="top" headers="d958e120 d958e123 ">MIN</td>
+
+                                    <td class="cellrowborder" valign="top" headers="d958e120 d958e123 ">Selects the minimum column value </td>
+
+                                </tr>
+
+                                <tr>
+                                    <td class="cellrowborder" valign="top" headers="d958e120 d958e123 ">MAX</td>
+
+                                    <td class="cellrowborder" valign="top" headers="d958e120 d958e123 ">Selects the maximum column value </td>
+
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+</div>
+
+                 
+                    <div class="note"><span class="notetitle">Note:</span> For information about adding parameters in the Query Editor,
+                        see <a href="concept_assigning_parameters_mql.html">Assigning Parameters in the MQL Query Editor.</a>
+                    </div>
+
+                
+                 
+                    <div class="note"><span class="notetitle">Note:</span> Click <strong>Preview</strong> at any time to view the data associated
+                        with your query.</div>
+
+                
+            </li>
+
+            <li class="stepexpand">
+                <span>Add the columns that you want to <strong>Order By</strong>. The ordering of the selected
+                    data is accomplished by one or more columns in a table. For example, you can
+                    sort the data by customer name and address.</span>
+            </li>
+
+            <li class="stepexpand">
+                <span>Click <strong>OK</strong> in the Query Editor when you are done.</span>
+                 The Chart Designer appears. 
+            </li>
+
+            <li class="stepexpand">
+                <span>Under <strong>Data</strong>, click the drop-down arrow to display and select the table
+                    columns. </span>
+                 
+                    <img src="images/17_drag_and_drop.png"/>
+                
+                 
+                    
+<div class="tablenoborder"><table cellpadding="4" cellspacing="0" summary="" frame="border" border="1" rules="all">
+                            <thead align="left">
+                                <tr>
+                                    <th class="cellrowborder" valign="top" id="d958e241">Data Definition</th>
+
+                                    <th class="cellrowborder" valign="top" id="d958e244">Description</th>
+
+                                </tr>
+
+                            </thead>
+
+                            <tbody>
+                                <tr>
+                                    <td class="cellrowborder" valign="top" headers="d958e241 d958e244 ">Series Column</td>
+
+                                    <td class="cellrowborder" valign="top" headers="d958e241 d958e244 ">Series show up as the individual columns on a bar chart
+                                        and as individual lines in a line chart. Area charts display
+                                        each series as a point.</td>
+
+                                </tr>
+
+                                <tr>
+                                    <td class="cellrowborder" valign="top" headers="d958e241 d958e244 ">Category Column</td>
+
+                                    <td class="cellrowborder" valign="top" headers="d958e241 d958e244 ">Categories are displayed as bars or groups of bars on the
+                                        y-axis (vertical axis). In line charts, categories are
+                                        usually associated with time periods. In area charts, the
+                                        x-axis displays the category labels.</td>
+
+                                </tr>
+
+                                <tr>
+                                    <td class="cellrowborder" valign="top" headers="d958e241 d958e244 ">Values Column</td>
+
+                                    <td class="cellrowborder" valign="top" headers="d958e241 d958e244 ">The value is always numeric. The value determines the
+                                        height of columns in a bar chart and the height of lines in
+                                        a line chart. In area charts, the y-axis values determine
+                                        the heights of the points.</td>
+
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+</div>
+
+                
+                 <p><img src="images/series_category_values.png"/></p>
+ A preview of
+                    the chart appears in a box in the upper-right corner of the Chart Designer as
+                    you select your options. 
+            </li>
+
+            <li class="stepexpand">
+                <span>Under <strong>Chart Type</strong>, click on a chart type to select it.</span>
+                 
+                    <div class="note"><span class="notetitle">Note:</span> By default, pie and dial charts display in "animated" Flash
+                        mode. You can turn animation off by disabling the <strong>Animated</strong> check box
+                        in the Chart Designer. Animated charts bring focus to important aspects of
+                        your data. For example, animation allows you to bring out a data point if it
+                        reaches a critical value, such as high or low sales numbers.</div>
+
+                
+                 If you selected a pie or dial chart, see <a href="concept_working_with_pie_charts.html">Working with Pie
+                        Charts</a> or <a href="concept_working_with_dial_charts.html">Working with Dial Charts</a>, respectively.
+            </li>
+
+            <li class="stepexpand">
+                <span>Under <strong>Theme</strong>, select a theme from the list.</span>
+                 The theme is applied to your chart.
+            </li>
+
+            <li class="stepexpand">
+                <span>Enter the labels for the <strong>Chart Title</strong>, <strong>X Axis Title</strong> (horizontal
+                    axis), and <strong>Y Axis Title</strong> (vertical axis).</span>
+                 Entries are displayed in the chart preview. <p>
+                        <img src="images/09_chart_preview.png"/>
+                    </p>
+
+            </li>
+
+            <li class="stepexpand">
+                <span>Click <strong>Apply</strong> to see the chart preview.</span>
+            </li>
+
+            <li class="stepexpand">
+                <span>Click <strong>OK</strong> display your chart in the dashboard panel.</span>
+            </li>
+
+        </ol>
+
+    </div>
+
+<div>
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a href="task_creating_a_dashboard.html">Creating a New Dashboard</a></div>
+</div>
+</div>
+
+</body>
+</html>

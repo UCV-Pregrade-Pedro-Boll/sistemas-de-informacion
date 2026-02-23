@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en-us" xml:lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2010"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2010"/>
+<meta name="DC.Type" content="concept"/>
+<meta name="DC.Title" content="Configuring Data Sources and Database Connections"/>
+<meta name="DC.Creator" content="Marina Baker"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="configuring_data_sources"/>
+<link rel="stylesheet" type="text/css" href="../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../pentaho.css"/>
+<title>Configuring Data Sources and Database Connections</title>
+</head>
+<body id="configuring_data_sources"><a name="configuring_data_sources"><!-- --></a>
+
+
+    <h1 class="topictitle1">Configuring Data Sources and Database Connections</h1>
+
+    
+    <div>
+        <p>Defining a database connection requires a JDBC class name for the database driver, a URL
+            (server name, port number, database name) and the user ID and password needed to connect
+            to your database. Out of the box, the Pentaho BI Suite installation comes with JDBC
+            drivers listed below. The driver files are located in <span class="filepath">.../pentaho/server/biserver-ee/tomcat/lib</span>/.</p>
+
+        <table cellpadding="4" cellspacing="0" summary="" border="1" class="simpletableborder">
+            <tr>
+                <td valign="top"><strong>MySQL</strong></td>
+
+                <td valign="top">The location where solution definitions and the metadata they rely on is
+                    stored and maintained. Requests made to the platform to have actions executed
+                    rely on the action being defined in the Solution Repository. A <em>solution</em>
+                    consists of a collection of documents that define the processes and activities
+                    that are the system’s part in implementing a solution to a business problem.
+                    These documents include action sequence definitions, workflow process
+                    definitions, report definitions, images, rules, queries, and more. </td>
+
+            </tr>
+
+            <tr>
+                <td valign="top"><strong>HSQLDB</strong></td>
+
+                <td valign="top">The location where the sample data for the<em>Steel Wheels</em> solution is
+                    stored. HSQLDB is started when you execute the <strong>start-pentaho.bat</strong>
+                    script.</td>
+
+            </tr>
+
+        </table>
+
+        <p>JDBC connections, often referred to as <strong>Pentaho Database Connections</strong> or <strong>named
+                connections</strong> are used by client tools, such as Pentaho Report Designer and
+            Pentaho Design Studio. For example, when you create a report using Report Designer, you
+            must reference the "connection name" to publish the report to the BI Server. </p>
+
+        <p>The <strong>named connections</strong> mentioned previously are <em>not</em> JNDI connections;
+            however, you can create JNDI connections, if necessary. See <a href="task_adding_jndi_data_source.html">Adding a JNDI Data Connection
+                to Tomcat</a> or <a href="task_jboss_data_source.html">Adding a
+                JNDI Data Connection to JBoss</a> for more information.</p>
+
+    </div>
+
+
+</body>
+</html>

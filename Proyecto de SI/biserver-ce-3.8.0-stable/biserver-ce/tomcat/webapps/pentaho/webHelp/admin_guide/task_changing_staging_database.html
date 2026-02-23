@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en-us" xml:lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2010"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2010"/>
+<meta name="DC.Type" content="task"/>
+<meta name="DC.Title" content="Changing the Staging Database"/>
+<meta name="DC.Relation" scheme="URI" content="../admin_guide/task_creating_csv_ds_admin.html"/>
+<meta name="DC.Creator" content="Marina Baker"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="task_changing_staging_database"/>
+<link rel="stylesheet" type="text/css" href="../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../pentaho.css"/>
+<title>Changing the Staging Database</title>
+</head>
+<body id="task_changing_staging_database"><a name="task_changing_staging_database"><!-- --></a>
+
+
+    <h1 class="topictitle1">Changing the Staging Database</h1>
+
+    
+    <div>
+        <div class="section">
+            <p>Hibernate is the default staging database for CSV files. Follow the instructions
+                below if you want to change the staging database.</p>
+
+        </div>
+
+        <ol>
+            <li class="stepexpand">
+                <span>Go to <samp class="codeph">...\biserver-ee\pentaho-solutions\system\data-access</samp> and
+                    open <strong>settings.xml</strong>.</span>
+            </li>
+
+            <li class="stepexpand">
+                <span>Edit the settings.xml file as needed. The default value is shown in the sample
+                    below. </span>
+                 
+                    <pre class="codeblock">&lt;!-- settings for Agile Data Access --&gt;
+&lt;data-access-staging-jndi&gt;Hibernate&lt;/data-access-staging-jndi&gt;</pre>
+
+                
+                 
+                    <div class="note"><span class="notetitle">Note:</span> This value can be a JNDI name or the name of a <a href="concept_configuring_data_sources.html#configuring_data_sources">Pentaho Database Connection</a>.</div>
+
+                
+            </li>
+
+            <li class="stepexpand">
+                <span>Save your changes to the <strong>settings.xml</strong> file.</span>
+            </li>
+
+            <li class="stepexpand">
+                <span>Restart the Pentaho User Console.</span>
+            </li>
+
+        </ol>
+
+    </div>
+
+<div>
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a href="../admin_guide/task_creating_csv_ds_admin.html">Creating a CSV Data Source in the Pentaho User Console</a></div>
+</div>
+</div>
+
+</body>
+</html>

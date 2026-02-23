@@ -1,0 +1,84 @@
+<Schema name="Schema 1">
+  <Cube name="fact_customer" visible="true" cache="true" enabled="true">
+    <Table name="fact_customer">
+    </Table>
+    <Dimension type="StandardDimension" visible="true" foreignKey="customer_key" highCardinality="false" name="Dim_customer">
+      <Hierarchy name="Cliente" visible="true" hasAll="true" primaryKey="customer_key">
+        <Table name="dim_customer">
+        </Table>
+        <Level name="Pais" visible="true" column="customer_country_name" type="String" uniqueMembers="true" levelType="Regular" hideMemberIf="Never">
+        </Level>
+        <Level name="Region" visible="true" column="customer_region_name" type="String" uniqueMembers="true" levelType="Regular" hideMemberIf="Never">
+        </Level>
+        <Level name="Ciudad" visible="true" column="customer_city_name" type="String" uniqueMembers="true" levelType="Regular" hideMemberIf="Never">
+        </Level>
+        <Level name="Primer Nombre" visible="true" column="customer_first_name" type="String" uniqueMembers="false" levelType="Regular" hideMemberIf="Never">
+        </Level>
+      </Hierarchy>
+    </Dimension>
+    <Dimension type="StandardDimension" visible="true" foreignKey="website_key" highCardinality="false" name="Dim_website">
+      <Hierarchy name="Website" visible="true" hasAll="true" primaryKey="website_key">
+        <Table name="dim_website">
+        </Table>
+        <Level name="Titulo" visible="true" column="website_title" type="String" uniqueMembers="false" levelType="Regular" hideMemberIf="Never">
+        </Level>
+      </Hierarchy>
+    </Dimension>
+    <Dimension type="StandardDimension" visible="true" foreignKey="promotion_key" highCardinality="false" name="Dim_promotion">
+      <Hierarchy name="Promocion" visible="true" hasAll="true" primaryKey="promotion_key">
+        <Table name="dim_promotion">
+        </Table>
+        <Level name="Tipo" visible="true" column="promotion_type" type="String" uniqueMembers="false" levelType="Regular" hideMemberIf="Never">
+        </Level>
+        <Level name="Nombre" visible="true" column="promotion_name" type="String" uniqueMembers="false" levelType="Regular" hideMemberIf="Never">
+        </Level>
+      </Hierarchy>
+    </Dimension>
+    <Dimension type="StandardDimension" visible="true" foreignKey="demography_key" highCardinality="false" name="Dim_demography">
+      <Hierarchy name="Demografia" visible="true" hasAll="true" primaryKey="demography_key">
+        <Table name="dim_demography">
+        </Table>
+        <Level name="Ingreso" visible="true" column="income_group" type="String" uniqueMembers="false" levelType="Regular" hideMemberIf="Never">
+        </Level>
+        <Level name="Genero" visible="true" column="gender" type="String" uniqueMembers="false" levelType="Regular" hideMemberIf="Never">
+        </Level>
+        <Level name="Edad" visible="true" column="age_group" type="String" uniqueMembers="false" levelType="Regular" hideMemberIf="Never">
+        </Level>
+      </Hierarchy>
+    </Dimension>
+    <Dimension type="TimeDimension" visible="true" foreignKey="local_date_key" highCardinality="false" name="Dim_date">
+      <Hierarchy name="Fecha" visible="true" hasAll="true" primaryKey="date_key">
+        <Table name="dim_date">
+        </Table>
+        <Level name="A&#241;o" visible="true" column="year4" type="String" uniqueMembers="false" levelType="TimeYears" hideMemberIf="Never">
+        </Level>
+        <Level name="Trimestre" visible="true" column="quarter_name" type="String" uniqueMembers="false" levelType="TimeQuarters" hideMemberIf="Never">
+        </Level>
+        <Level name="Mes" visible="true" column="month_name" type="String" uniqueMembers="false" levelType="TimeMonths" hideMemberIf="Never">
+        </Level>
+        <Level name="Fecha" visible="true" column="date" type="Date" uniqueMembers="true" levelType="TimeDays" hideMemberIf="Never">
+        </Level>
+      </Hierarchy>
+    </Dimension>
+    <Dimension type="TimeDimension" visible="true" foreignKey="local_time_key" highCardinality="false" name="Dim_time">
+      <Hierarchy name="Tiempo" visible="true" hasAll="true" primaryKey="time_key">
+        <Table name="dim_time">
+        </Table>
+        <Level name="Hora" visible="true" column="time_hour" type="Integer" uniqueMembers="false" levelType="TimeHours" hideMemberIf="Never">
+        </Level>
+        <Level name="Minuto" visible="true" column="time_minute" type="Integer" uniqueMembers="false" levelType="TimeMinutes" hideMemberIf="Never">
+        </Level>
+      </Hierarchy>
+    </Dimension>
+    <Measure name="Costo" column="shipping_cost" datatype="Numeric" formatString="#,##0" aggregator="sum" visible="true">
+    </Measure>
+    <Measure name="Ganancia" column="revenue" datatype="Numeric" formatString="#,##0" aggregator="sum" visible="true">
+    </Measure>
+    <Measure name="Numero_Clientes" column="customer_key" datatype="Numeric" formatString="#,##0" aggregator="distinct count" visible="true">
+    </Measure>
+    <Measure name="Porcentaje_Costo" column="shipping_cost" datatype="Numeric" formatString="#,##%" aggregator="avg" visible="true">
+    </Measure>
+    <Measure name="Porcentaje_Ganacia" column="revenue" datatype="Numeric" formatString="#,##%" aggregator="avg" visible="true">
+    </Measure>
+  </Cube>
+</Schema>

@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en-us" xml:lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2010"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2010"/>
+<meta name="DC.Type" content="task"/>
+<meta name="DC.Title" content="Adding a JNDI Data Connection to Tomcat"/>
+<meta name="DC.Relation" scheme="URI" content="http://tomcat.apache.org/tomcat-5.5-doc/jndi-resources-howto.html"/>
+<meta name="DC.Creator" content="Jem Matzan"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="task_adding_jndi_data_source"/>
+<link rel="stylesheet" type="text/css" href="../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../pentaho.css"/>
+<title>Adding a JNDI Data Connection to Tomcat</title>
+</head>
+<body id="task_adding_jndi_data_source"><a name="task_adding_jndi_data_source"><!-- --></a>
+
+
+    <h1 class="topictitle1">Adding a JNDI Data Connection to Tomcat</h1>
+
+    
+    <div>
+        <div class="section">
+            <p>If you would prefer to use a JNDI connection to your database instead of the standard
+                Pentaho method, follow the instructions below:</p>
+
+        </div>
+
+        <ol>
+            <li class="stepexpand">
+                <span>Consult your database documentation to determine the class name and connection string
+                    for your database.</span>
+            </li>
+
+            <li class="stepexpand">
+                <span>Stop the Tomcat server by running the <strong>stop-pentaho</strong> script.</span>
+            </li>
+
+            <li class="stepexpand">
+                <span>Edit the <span class="filepath">/pentaho/server/biserver-ee/tomcat/conf/server.xml</span> with a text editor.</span>
+            </li>
+
+            <li class="stepexpand">
+                <span>Anywhere inside of the &lt;host&gt; element, add the XML snippet shown
+                    below:</span>
+                 
+                    <pre class="codeblock">&lt;Context path="/pentaho" docbase="webapps/pentaho/"&gt;
+    &lt;Resource name="jdbc/myDataSource" auth="Container" type="javax.sql.DataSource"
+    factory="org.apache.commons.dbcp.BasicDataSourceFactory" maxActive="20" maxIdle="5"
+    maxWait="10000" username="dbuser" password="password" driverClassName="org.postgresql.Driver"
+    url="jdbc:postgresql://127.0.0.1:5432/myDataSource" /&gt;
+&lt;/Context&gt;</pre>
+
+                
+                 The above example shows a simple PostgreSQL configuration. Replace the <strong>Resource name</strong>, <strong>username</strong>, <strong>password</strong>, <strong>driverClassName</strong>, and <strong>url</strong> parameters (or any relevant connection
+                    settings) to match your connection information.
+            </li>
+
+            <li class="stepexpand">
+                <span>Save and close the <span class="filepath">server.xml</span> file.</span>
+            </li>
+
+            <li class="stepexpand">
+                <span>Start the Tomcat server by running the <strong>start-pentaho</strong> script.</span>
+            </li>
+
+        </ol>
+
+        <div class="section">Tomcat can now properly connect to your database.</div>
+
+    </div>
+
+    <div><div class="relinfo"><strong>Related information</strong><br/>
+<div><a href="http://tomcat.apache.org/tomcat-5.5-doc/jndi-resources-howto.html" title="Apache Tomcat JNDI connection documentation">http://tomcat.apache.org/tomcat-5.5-doc/jndi-resources-howto.html</a></div>
+</div>
+</div>
+
+</body>
+</html>

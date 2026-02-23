@@ -1,0 +1,63 @@
+Quiz Práctico 2. Proceso de solicitud de fondos con verificación de fondos
+
+A través de un formulario, un empleado envía la siguiente información:
+
+Su identificador de empleado
+El monto solicitado
+La justificación por la que realiza la solicitud.
+
+El nombre del pool del ´proceso debe tener la fecha actual. El proceso debe generar un identificador único (numero de ticket) que representara la solicitud en todo su ciclo de vida. El identificador generado debe ser notificado al empleado que hizo la solicitud. Este identificador debe ser construido considerando la Cédula de Identidad del Alumno, concatenado con los segundos del datetime.
+
+Se debe consultar un servicio para obtener información del solicitante (datos personales); luego se debe evaluar una regla de negocio para determinar si se aprueba o rechaza la solicitud.
+Los criterios de la regla de negocio consideran el cargo, antigüedad  y el monto solicitado:
+
+A los empleados tipo gerentes, con 3 años de antigüedad o menos se les compara el monto solicitado con la base de datos y se aprueba o rechaza acorde a la comparación.
+A los los empleados gerentes con mas de 3 años de antigüedad se les aprueba
+A los programadores con menos de 4 años de antigüedad se les rechaza
+A los programadores con antigüedad entre 4 y 8 años se les compara el monto solicitado con la base de datos. Si es menor o igual, se aprueba. De lo contrario se rechaza.
+A los programadores con mas de 8 años se les aprueba.
+A los vendedores con menos de 2 años se les rechaza la petición.
+A los vendedores con antigüedad entre 2 y 5 años se les compara su solicitud con el monto máximo establecido en la base de datos. Si es menor o igual, se aprueba. De lo contrario se rechaza
+A los vendedores con mas de 5 años de antigüedad se les aprueba.
+
+La información sobre los roles, antigüedad y monto máximos se encuentra en una base de datos, para lo cual usted debe considerar las siguientes instrucciones:
+
+<<
+Tabla EMPLEADO (
+EMPLEADOID INTEGER NOT NULL,
+CARGO VARCHAR(32) NOT NULL,
+MONTOMAXIMO DOUBLE NOT NULL,
+ANTIGUEDAD INTEGER NOT NULL,
+ PRIMARY KEY (EMPLEADOID);
+
+Insertar los siguiente valores
+
+(1, 'Gerente', 50000.0,0)
+(2, 'Gerente', 50000.0,5)
+(3, 'Gerente', 50000.0,3)
+(4, 'Gerente', 50000.0,5)
+(5, 'Vendedor', 30000.0,2)
+(6, 'Vendedor', 30000.0,0)
+(7, 'Vendedor', 30000.0,1)
+(8, 'Vendedor', 30000.0,10)
+(9, 'Programador', 10000.0,5)
+(10, 'Programador', 10000.0,2)
+(11, 'Programador', 10000.0,1)
+(12, 'Programador', 10000.0,4)
+(13, 'Programador', 10000.0,56)
+
+>>
+En caso de ocurrir un error en la evaluación de la regla de negocio, se debe rechazar la solicitud indicando que los datos no son validos y notificar al administrador del sistema (Esto es una notificación al solicitante y un mensaje de manejo de error al administrador).
+
+Si la petición es rechazada, se debe notificar inmediatamente a quien inicio el proceso.
+Si la petición es aprobada, se deben seguir los siguientes pasos:
+Se debe enviar la información de la solicitud a una aplicación contable.
+Antes de transcurridos 3 minutos del envío a la aplicación contable, se debe recibir una respuesta de verificación de disponibilidad de fondos.
+Si se recibe la respuesta durante el tiempo estipulado se debe notificar al solicitante del rechazo o aprobación de su solicitud según la disponibilidad de fondos.
+En caso contrario se debe  notificar al solicitante que no se recibió respuesta sobre la verificación de disponibilidad de fondos y al administrador del sistema se le debe comunicar que hay un error en el canal de comunicación con contabilidad.
+
+En este proceso deben implementar los distintos formularios de interacción con el usuario.
+Acceso a Base de Datos.
+Gestión de Rutas Excepcionales.
+
+Etc.

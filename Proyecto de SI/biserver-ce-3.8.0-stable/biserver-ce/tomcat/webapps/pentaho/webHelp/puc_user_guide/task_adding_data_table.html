@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en-us" xml:lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2010"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2010"/>
+<meta name="DC.Type" content="task"/>
+<meta name="DC.Title" content="Adding a Data Table to a Dashboard"/>
+<meta name="DC.Relation" scheme="URI" content="task_creating_a_dashboard.html"/>
+<meta name="DC.Creator" content="Marina Baker"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="task_adding_data_table"/>
+<link rel="stylesheet" type="text/css" href="../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../pentaho.css"/>
+<title>Adding a Data Table to a Dashboard</title>
+</head>
+<body id="task_adding_data_table"><a name="task_adding_data_table"><!-- --></a>
+
+
+    <h1 class="topictitle1">Adding a Data Table to a Dashboard</h1>
+
+    
+    <div>
+        <div class="section">
+            <p>The Data Table feature allows you to display a tabular representation of a database
+                query in a dashboard. It also allows you and consumers of the dashboard to
+                manipulate the display of the data in the data table, while in the dashboard. For
+                example, users can resize, sort, and change the order of columns. Follow the
+                instructions below to add a data table to your dashboard.</p>
+
+        </div>
+
+        <ol>
+            <li class="stepexpand">
+                <span>Select a panel in the Dashboard Designer. </span>
+            </li>
+
+            <li class="stepexpand">
+                <span>Click <img src="images/select_content_type.png"/> (Insert) and select <strong>Data Table</strong>.</span>
+                 The <strong>Select a Data Source</strong> dialog box appears.
+            </li>
+
+            <li class="stepexpand">
+                <span>Select a data source from the list of available data sources and click <strong>OK</strong>.</span>
+                 The Query Editor opens.
+            </li>
+
+            <li class="stepexpand">
+                <span>Begin building your query. Click (+) next to the category name to display its
+                    associated table columns. When the column names appear, click to select the
+                    column that contains the data you want displayed in your data table. </span>
+            </li>
+
+            <li class="stepexpand">
+                <span>Click the small yellow arrow to place the column name under <strong>Selected
+                        Columns</strong>. </span>
+            </li>
+
+            <li class="stepexpand">
+                <span>Now add the <strong>Conditions</strong>; these are your constraints that filter what you
+                    are selecting. You can add multiple conditions. </span>
+                 Under <strong>Combine</strong>, you can select your constraint (and, or, and not, or
+                    not) from the drop-down list. Under <strong>Comparisons</strong> you can click the
+                    drop-down list to display options for comparisons, =, &lt;, &gt;, and so on; (for
+                    example, where the customer number is <em>equal</em> to 144 <em>or</em> 145). You
+                    can also select an aggregation type from the drop-down list for table columns
+                    that contain numeric data. The table below contains a definition for each
+                    aggregate type: 
+<div class="tablenoborder"><table cellpadding="4" cellspacing="0" summary="" frame="border" border="1" rules="all">
+                            <thead align="left">
+                                <tr>
+                                    <th class="cellrowborder" valign="top" id="d920e104">Aggregate Type</th>
+
+                                    <th class="cellrowborder" valign="top" id="d920e107">Description</th>
+
+                                </tr>
+
+                            </thead>
+
+                            <tbody>
+                                <tr>
+                                    <td class="cellrowborder" valign="top" headers="d920e104 d920e107 ">SUM</td>
+
+                                    <td class="cellrowborder" valign="top" headers="d920e104 d920e107 ">Sums a column's values </td>
+
+                                </tr>
+
+                                <tr>
+                                    <td class="cellrowborder" valign="top" headers="d920e104 d920e107 ">COUNT</td>
+
+                                    <td class="cellrowborder" valign="top" headers="d920e104 d920e107 ">Counts a column's values </td>
+
+                                </tr>
+
+                                <tr>
+                                    <td class="cellrowborder" valign="top" headers="d920e104 d920e107 ">AVG</td>
+
+                                    <td class="cellrowborder" valign="top" headers="d920e104 d920e107 ">Averages a column's values</td>
+
+                                </tr>
+
+                                <tr>
+                                    <td class="cellrowborder" valign="top" headers="d920e104 d920e107 ">MIN</td>
+
+                                    <td class="cellrowborder" valign="top" headers="d920e104 d920e107 ">Selects the minimum column value </td>
+
+                                </tr>
+
+                                <tr>
+                                    <td class="cellrowborder" valign="top" headers="d920e104 d920e107 ">MAX</td>
+
+                                    <td class="cellrowborder" valign="top" headers="d920e104 d920e107 ">Selects the maximum column value </td>
+
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+</div>
+
+                 
+                    <div class="note"><span class="notetitle">Note:</span> Click <strong>Preview</strong> at any time to view the data associated
+                        with your query.</div>
+
+                
+            </li>
+
+            <li class="stepexpand">
+                <span>Add the columns that you want to <strong>Order By</strong>. The ordering of the selected
+                    data is accomplished by one or more columns in a table. For example, you can
+                    sort the data by customer name and address.</span>
+            </li>
+
+            <li class="stepexpand">
+                <span>Click <strong>OK</strong> in the Query Editor when you are done.</span>
+                 The Data Table appears in the dashboard panel. <div class="note"><span class="notetitle">Note:</span> For
+                        more information about adding parameters in the Query Editor, see <a href="concept_assigning_parameters_mql.html#concept_assigning_parameters_mql">Adding Parameters to Your Query Using the Query
+                            Editor</a>.</div>
+
+            </li>
+
+        </ol>
+
+    </div>
+
+<div>
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a href="task_creating_a_dashboard.html">Creating a New Dashboard</a></div>
+</div>
+</div>
+
+</body>
+</html>

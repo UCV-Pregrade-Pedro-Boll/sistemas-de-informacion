@@ -1,0 +1,268 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<transformation>
+  <info>
+    <name>UpdateMoveType</name>
+    <directory>/</directory>
+    <log>
+      <read/>
+      <write/>
+      <input/>
+      <output/>
+      <update/>
+      <connection/>
+      <table/>
+      <use_batchid>Y</use_batchid>
+      <use_logfield>N</use_logfield>
+      </log>
+    <maxdate>
+      <connection/>
+      <table/>
+      <field/>
+      <offset>0.0</offset>
+      <maxdiff>0.0</maxdiff>
+      </maxdate>
+    <size_rowset>350</size_rowset>
+    <sleep_time_empty>1</sleep_time_empty>
+    <sleep_time_full>1</sleep_time_full>
+    <dependencies>
+      </dependencies>
+    </info>
+  <notepads>
+    <notepad>
+      <note>Any &apos;new&apos; move types were added 
+instream (by the fact loader) and
+will need to have their description created</note>
+      <xloc>306</xloc>
+      <yloc>36</yloc>
+      <width>250</width>
+      <heigth>58</heigth>
+      </notepad>
+    </notepads>
+  <connection>
+    <name>ol_oltp</name>
+    <server>localhost</server>
+    <type>POSTGRESQL</type>
+    <access>Native</access>
+    <database>ol_oltp</database>
+    <port>5432</port>
+    <username>ol_oltp</username>
+    <password>Encrypted 2be98afc86aa7f2e4cb16a24fd19ebbca</password>
+    <servername/>
+    <data_tablespace/>
+    <index_tablespace/>
+    <attributes>
+      <attribute><code>EXTRA_OPTION_MYSQL.defaultFetchSize</code><attribute>500</attribute></attribute>
+      <attribute><code>EXTRA_OPTION_MYSQL.useCursorFetch</code><attribute>true</attribute></attribute>
+      <attribute><code>PORT_NUMBER</code><attribute>5432</attribute></attribute>
+    </attributes>
+  </connection>
+  <connection>
+    <name>ol_olap</name>
+    <server>localhost</server>
+    <type>POSTGRESQL</type>
+    <access>Native</access>
+    <database>ol_olap</database>
+    <port>5432</port>
+    <username>ol_olap</username>
+    <password>Encrypted 2be98afc86aa7f2e4cb16a24fd19eaeca</password>
+    <servername/>
+    <data_tablespace/>
+    <index_tablespace/>
+    <attributes>
+      <attribute><code>EXTRA_OPTION_MYSQL.defaultFetchSize</code><attribute>500</attribute></attribute>
+      <attribute><code>EXTRA_OPTION_MYSQL.useCursorFetch</code><attribute>true</attribute></attribute>
+      <attribute><code>PORT_NUMBER</code><attribute>5432</attribute></attribute>
+    </attributes>
+  </connection>
+  <order>
+  <hop> <from>ConcatenateStrings</from><to>UpdateMoveTypeDesc</to><enabled>Y</enabled> </hop>  <hop> <from>GetEventNames</from><to>GetStartEventName</to><enabled>Y</enabled> </hop>  <hop> <from>GetEventNames</from><to>GetStopEventName</to><enabled>Y</enabled> </hop>  <hop> <from>GetMoveTypesWithoutDesc</from><to>GetStartEventName</to><enabled>Y</enabled> </hop>  <hop> <from>GetStartEventName</from><to>GetStopEventName</to><enabled>Y</enabled> </hop>  <hop> <from>GetStopEventName</from><to>ConcatenateStrings</to><enabled>Y</enabled> </hop>  </order>
+
+  <step>
+    <name>ConcatenateStrings</name>
+    <type>Calculator</type>
+    <description/>
+    <distribute>Y</distribute>
+    <copies>1</copies>
+       <calculation><field_name>dash</field_name>
+<calc_type>CONSTANT</calc_type>
+<field_a> - </field_a>
+<field_b/>
+<field_c/>
+<value_type>String</value_type>
+<value_length>-1</value_length>
+<value_precision>-1</value_precision>
+<remove>N</remove>
+</calculation>
+       <calculation><field_name>part1</field_name>
+<calc_type>ADD</calc_type>
+<field_a>startdesc</field_a>
+<field_b>dash</field_b>
+<field_c/>
+<value_type>String</value_type>
+<value_length>-1</value_length>
+<value_precision>-1</value_precision>
+<remove>N</remove>
+</calculation>
+       <calculation><field_name>concatname</field_name>
+<calc_type>ADD</calc_type>
+<field_a>part1</field_a>
+<field_b>stopdesc</field_b>
+<field_c/>
+<value_type>String</value_type>
+<value_length>-1</value_length>
+<value_precision>-1</value_precision>
+<remove>N</remove>
+</calculation>
+    <GUI>
+      <xloc>246</xloc>
+      <yloc>490</yloc>
+      <draw>Y</draw>
+      </GUI>
+    </step>
+
+  <step>
+    <name>GetEventNames</name>
+    <type>TableInput</type>
+    <description/>
+    <distribute>N</distribute>
+    <copies>1</copies>
+    <connection>ol_oltp</connection>
+    <sql>SELECT
+  upper(desctxt) as desctxt
+, abbr
+FROM gencode
+WHERE labeltype = &apos;EventType&apos;
+ORDER BY abbr
+</sql>
+    <limit>0</limit>
+    <lookup/>
+    <execute_each_row>N</execute_each_row>
+    <variables_active>N</variables_active>
+    <GUI>
+      <xloc>521</xloc>
+      <yloc>294</yloc>
+      <draw>Y</draw>
+      </GUI>
+    </step>
+
+  <step>
+    <name>GetMoveTypesWithoutDesc</name>
+    <type>TableInput</type>
+    <description/>
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <connection>ol_olap</connection>
+    <sql>SELECT
+  movetype_id
+, start_event
+, stop_event
+, move_type_desc
+, dim_version
+, dim_effect_date
+, dim_expire_date
+FROM movetypedim
+WHERE move_type_desc is null</sql>
+    <limit>0</limit>
+    <lookup/>
+    <execute_each_row>N</execute_each_row>
+    <variables_active>N</variables_active>
+    <GUI>
+      <xloc>244</xloc>
+      <yloc>81</yloc>
+      <draw>Y</draw>
+      </GUI>
+    </step>
+
+  <step>
+    <name>GetStartEventName</name>
+    <type>StreamLookup</type>
+    <description/>
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <from>GetEventNames</from>
+    <input_sorted>N</input_sorted>
+    <lookup>
+      <key>
+        <name>start_event</name>
+        <field>abbr</field>
+      </key>
+      <value>
+        <name>desctxt</name>
+        <rename>startdesc</rename>
+        <default/>
+        <type>String</type>
+      </value>
+    </lookup>
+    <GUI>
+      <xloc>246</xloc>
+      <yloc>243</yloc>
+      <draw>Y</draw>
+      </GUI>
+    </step>
+
+  <step>
+    <name>GetStopEventName</name>
+    <type>StreamLookup</type>
+    <description/>
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <from>GetEventNames</from>
+    <input_sorted>N</input_sorted>
+    <lookup>
+      <key>
+        <name>stop_event</name>
+        <field>abbr</field>
+      </key>
+      <value>
+        <name>desctxt</name>
+        <rename>stopdesc</rename>
+        <default/>
+        <type>String</type>
+      </value>
+    </lookup>
+    <GUI>
+      <xloc>243</xloc>
+      <yloc>370</yloc>
+      <draw>Y</draw>
+      </GUI>
+    </step>
+
+  <step>
+    <name>UpdateMoveTypeDesc</name>
+    <type>Update</type>
+    <description/>
+    <distribute>Y</distribute>
+    <copies>1</copies>
+    <connection>ol_olap</connection>
+    <commit>0</commit>
+    <error_ignored>N</error_ignored>
+    <ignore_flag_field/>
+    <lookup>
+      <table>movetypedim</table>
+      <key>
+        <name>movetype_id</name>
+        <field>movetype_id</field>
+        <condition>=</condition>
+        <name2/>
+        </key>
+      <value>
+        <name>move_type_desc</name>
+        <rename>concatname</rename>
+        </value>
+      <value>
+        <name>start_event_desc</name>
+        <rename>startdesc</rename>
+        </value>
+      <value>
+        <name>stop_event_desc</name>
+        <rename>stopdesc</rename>
+        </value>
+      </lookup>
+    <GUI>
+      <xloc>246</xloc>
+      <yloc>622</yloc>
+      <draw>Y</draw>
+      </GUI>
+    </step>
+
+</transformation>

@@ -1,0 +1,174 @@
+<Schema name="ProyectoII">
+  <Cube name="Customer_Cube" cache="true" enabled="true">
+    <Table name="fact_customer">
+    </Table>
+    <Dimension type="StandardDimension" foreignKey="customer_key" name="Dimension_Cliente">
+      <Hierarchy name="Cliente" hasAll="true" primaryKey="customer_id">
+        <Table name="dim_customer">
+        </Table>
+        <Level name="Pais" column="customer_country_name" type="String" uniqueMembers="true" levelType="Regular" hideMemberIf="Never">
+        </Level>
+        <Level name="Region" column="customer_region_name" type="String" uniqueMembers="true" levelType="Regular" hideMemberIf="Never">
+        </Level>
+        <Level name="Ciudad" column="customer_city_name" type="String" uniqueMembers="true" levelType="Regular" hideMemberIf="Never">
+        </Level>
+        <Level name="Primer_Nombre" column="customer_first_name" type="String" uniqueMembers="true" levelType="Regular" hideMemberIf="Never">
+        </Level>
+      </Hierarchy>
+    </Dimension>
+    <Dimension type="TimeDimension" foreignKey="utc_date_key" name="Dimension_Tiempo">
+      <Hierarchy name="Tiempo" hasAll="true" primaryKey="time_key">
+        <Table name="dim_time">
+        </Table>
+        <Level name="Hora" column="time_hour" type="Time" uniqueMembers="true" levelType="TimeHours" hideMemberIf="Never">
+        </Level>
+        <Level name="Minuto" column="time_minute" type="Integer" uniqueMembers="true" levelType="TimeMinutes" hideMemberIf="Never">
+        </Level>
+      </Hierarchy>
+    </Dimension>
+    <Dimension type="TimeDimension" foreignKey="utc_date_key" name="Dimension_Fecha">
+      <Hierarchy name="Fecha" hasAll="true" primaryKey="date_key">
+        <Table name="dim_date">
+        </Table>
+        <Level name="A&#241;o" column="year4" type="String" uniqueMembers="true" levelType="TimeYears" hideMemberIf="Never">
+        </Level>
+        <Level name="Trimestre" column="year_quarter" type="String" uniqueMembers="true" levelType="TimeQuarters" hideMemberIf="Never">
+        </Level>
+        <Level name="Mes" column="year_month_number" nameColumn="year_month_abbreviation" type="Integer" uniqueMembers="true" levelType="TimeMonths" hideMemberIf="Never">
+        </Level>
+        <Level name="Fecha" column="date" type="Date" uniqueMembers="true" levelType="TimeUndefined" hideMemberIf="Never">
+        </Level>
+      </Hierarchy>
+    </Dimension>
+    <Dimension type="StandardDimension" foreignKey="promotion_key" name="Dimension_Promocion">
+      <Hierarchy name="Promocion" hasAll="true" primaryKey="promotion_id">
+        <Table name="dim_promotion">
+        </Table>
+        <Level name="Tipo" column="promotion_type" type="String" uniqueMembers="true" levelType="Regular" hideMemberIf="Never">
+        </Level>
+        <Level name="Nombre" column="promotion_name" type="String" uniqueMembers="true" levelType="Regular" hideMemberIf="Never">
+        </Level>
+      </Hierarchy>
+    </Dimension>
+    <Dimension type="StandardDimension" foreignKey="demography_key" name="Dimension_Demografia">
+      <Hierarchy name="Demografia" hasAll="true" primaryKey="demography_key">
+        <Table name="dim_demography">
+        </Table>
+        <Level name="Ingreso" column="income_group" type="String" uniqueMembers="true" levelType="Regular" hideMemberIf="Never">
+        </Level>
+        <Level name="Genero" column="gender" type="String" uniqueMembers="true" levelType="Regular" hideMemberIf="Never">
+        </Level>
+        <Level name="Edad" column="age_group" type="String" uniqueMembers="true" levelType="Regular" hideMemberIf="Never">
+        </Level>
+      </Hierarchy>
+    </Dimension>
+  </Cube>
+  <Cube name="Orders_Cube" cache="true" enabled="true">
+    <Table name="fact_orders">
+    </Table>
+    <Dimension type="StandardDimension" foreignKey="customer_order_id" name="Dimension_Cliente">
+      <Hierarchy name="Cliente" hasAll="true" primaryKey="customer_id">
+        <Table name="dim_customer">
+        </Table>
+        <Level name="Pais" column="customer_country_name" type="String" uniqueMembers="true" levelType="Regular" hideMemberIf="Never">
+        </Level>
+        <Level name="Region" column="customer_region_name" type="String" uniqueMembers="true" levelType="Regular" hideMemberIf="Never">
+        </Level>
+        <Level name="Ciudad" column="customer_city_name" type="String" uniqueMembers="true" levelType="Regular" hideMemberIf="Never">
+        </Level>
+        <Level name="Primer_Nombre" column="customer_first_name" type="String" uniqueMembers="true" levelType="Regular" hideMemberIf="Never">
+        </Level>
+      </Hierarchy>
+    </Dimension>
+    <Dimension type="TimeDimension" foreignKey="utc_order_time_key" name="Dimension_Tiempo">
+      <Hierarchy name="Tiempo" hasAll="true" primaryKey="time_key">
+        <Table name="dim_time">
+        </Table>
+        <Level name="Hora" column="time_hour" type="Integer" uniqueMembers="true" levelType="TimeHours" hideMemberIf="Never">
+        </Level>
+        <Level name="Minuto" column="time_minute" type="Integer" uniqueMembers="true" levelType="TimeMinutes" hideMemberIf="Never">
+        </Level>
+      </Hierarchy>
+    </Dimension>
+    <Dimension type="TimeDimension" foreignKey="utc_order_date_key" name="Dimension_Fecha">
+      <Hierarchy name="Fecha" hasAll="true">
+        <Table name="dim_date">
+        </Table>
+        <Level name="A&#241;o" column="year4" type="String" uniqueMembers="true" levelType="TimeYears" hideMemberIf="Never">
+        </Level>
+        <Level name="Trimestre" column="year_quarter" type="String" uniqueMembers="true" levelType="TimeQuarters" hideMemberIf="Never">
+        </Level>
+        <Level name="Mes" column="year_month_number" nameColumn="year_month_abbreviation" type="Integer" uniqueMembers="true" levelType="TimeMonths" hideMemberIf="Never">
+        </Level>
+        <Level name="Fecha" column="date" type="Date" uniqueMembers="true" levelType="TimeUndefined" hideMemberIf="Never">
+        </Level>
+      </Hierarchy>
+    </Dimension>
+    <Dimension type="StandardDimension" foreignKey="from_warehouse_key" name="Dimension_Almacen">
+      <Hierarchy name="Almacen" hasAll="true" primaryKey="warehouse_id">
+        <Table name="dim_warehouse">
+        </Table>
+        <Level name="Pais" column="warehouse_country_name" type="String" uniqueMembers="true" levelType="Regular" hideMemberIf="Never">
+        </Level>
+        <Level name="Region" column="warehouse_region_name" type="String" uniqueMembers="true" levelType="Regular" hideMemberIf="Never">
+        </Level>
+        <Level name="Ciudad" column="warehouse_city_name" type="String" uniqueMembers="true" levelType="Regular" hideMemberIf="Never">
+        </Level>
+        <Level name="Nombre" column="warehouse_name" type="String" uniqueMembers="true" levelType="Regular" hideMemberIf="Never">
+        </Level>
+      </Hierarchy>
+    </Dimension>
+    <Dimension type="StandardDimension" foreignKey="website_key" name="Dimension_Website">
+      <Hierarchy name="Website" hasAll="true" primaryKey="website_id">
+        <Table name="dim_website">
+        </Table>
+        <Level name="Website" column="website_title" type="String" uniqueMembers="true" levelType="Regular" hideMemberIf="Never">
+        </Level>
+      </Hierarchy>
+    </Dimension>
+    <Dimension type="StandardDimension" foreignKey="promotion_key" name="Dimension_Promocion">
+      <Hierarchy name="Promocion" hasAll="true" primaryKey="promotion_id">
+        <Table name="dim_promotion">
+        </Table>
+        <Level name="Tipo" column="promotion_type" type="String" uniqueMembers="true" levelType="Regular" hideMemberIf="Never">
+        </Level>
+        <Level name="Nombre" column="promotion_name" type="String" uniqueMembers="true" levelType="Regular" hideMemberIf="Never">
+        </Level>
+      </Hierarchy>
+    </Dimension>
+    <Dimension type="StandardDimension" foreignKey="demography_key" name="Dimension_Demografia">
+      <Hierarchy name="Demografia" hasAll="true" primaryKey="demography_key">
+        <Table name="dim_demography">
+        </Table>
+        <Level name="Ingreso" column="income_group" type="String" uniqueMembers="true" levelType="Regular" hideMemberIf="Never">
+        </Level>
+        <Level name="Genero" column="gender" type="String" uniqueMembers="true" levelType="Regular" hideMemberIf="Never">
+        </Level>
+        <Level name="Edad" column="gender" type="String" uniqueMembers="true" levelType="Regular" hideMemberIf="Never">
+        </Level>
+      </Hierarchy>
+    </Dimension>
+    <Dimension type="StandardDimension" foreignKey="dvd_release_key" name="Dimension_DVD">
+      <Hierarchy name="DVD" hasAll="true" primaryKey="dvd_release_id">
+        <Table name="dim_dvd_release">
+        </Table>
+        <Level name="Genero" column="dvd_release_genre" type="String" uniqueMembers="true" levelType="Regular" hideMemberIf="Never">
+        </Level>
+        <Level name="Estudio_Cinematografico" column="dvd_release_studio" type="String" uniqueMembers="true" levelType="Regular" hideMemberIf="Never">
+        </Level>
+        <Level name="Titulo" column="dvd_release_title" type="String" uniqueMembers="true" levelType="Regular" hideMemberIf="Never">
+        </Level>
+      </Hierarchy>
+    </Dimension>
+    <Measure name="Costo" column="shipping_cost" datatype="Numeric" formatString="#,##0" aggregator="sum" visible="true">
+    </Measure>
+    <Measure name="Ganancia" column="revenue" datatype="Numeric" formatString="#,##0" aggregator="sum" visible="true">
+    </Measure>
+    <Measure name="Numero_Clientes" column="customer_key" datatype="Numeric" formatString="#,##0" aggregator="distinct count" visible="true">
+    </Measure>
+    <Measure name="Porcentaje_Costo" column="shipping_cost" datatype="Numeric" formatString="#,##%" aggregator="avg" visible="true">
+    </Measure>
+    <Measure name="Porcentaje_Ganacia" column="revenue" datatype="Numeric" formatString="#,##%" aggregator="avg" visible="true">
+    </Measure>
+  </Cube>
+</Schema>

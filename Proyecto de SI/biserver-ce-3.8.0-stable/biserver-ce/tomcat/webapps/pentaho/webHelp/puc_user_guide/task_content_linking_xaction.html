@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en-us" xml:lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2010"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2010"/>
+<meta name="DC.Type" content="task"/>
+<meta name="DC.Title" content="Linking an Action Sequence Parameter to Content in other Dashboard Panels"/>
+<meta name="DC.Relation" scheme="URI" content="concept_linking_to_content.html"/>
+<meta name="DC.Creator" content="Marina Baker"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="task_content_linking_xaction"/>
+<link rel="stylesheet" type="text/css" href="../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../pentaho.css"/>
+<title>Linking an Action Sequence Parameter to Content in other Dashboard Panels</title>
+</head>
+<body id="task_content_linking_xaction"><a name="task_content_linking_xaction"><!-- --></a>
+
+
+    <h1 class="topictitle1">Linking an Action Sequence Parameter to Content in other Dashboard Panels</h1>
+
+    
+    <div>
+        <div class="p">To complete this task you must have an action sequence (.xaction) that contains at
+            least one parameter. For information about defining parameters in an action sequence see
+            the <em>Creating Action Sequences</em> guide available in the <a href="http://kb.pentaho.com/kb/" target="_blank">Knowledge
+                Base</a>.</div>
+
+        <div class="section">
+            <p>Below are general instructions for allowing an Action Sequence parameter to drive the
+                filter associated with content in another dashboard panel. You must adjust the
+                instructions when working with your own data. </p>
+
+        </div>
+
+        <ol>
+            <li class="stepexpand">
+                <span>Create a simple dashboard that contains an action sequence file and a data
+                    table. At this point, none of the content has been linked and you have a
+                    "static" dashboard.</span>
+                 <a name="task_content_linking_xaction__image_9f4de00c-bfc1-4862-b8fb-5972f040247c"><!-- --></a><img id="task_content_linking_xaction__image_9f4de00c-bfc1-4862-b8fb-5972f040247c" src="images/74_xaction_content_linking.png"/>
+                 
+                    <p>Notice the chart (action sequence file) in the example above. You want
+                        dashboard consumers to click on a territory (APAC, EMEA, etc.), bar and have
+                        the data table update with information about that territory
+                        specifically.</p>
+
+                
+            </li>
+
+            <li class="stepexpand">
+                <span>Under <strong>General Settings</strong>, select the action sequence file and click <strong>Content Linking</strong>. If parameters have been defined in the action
+                    sequence, they will appear as values to be enabled for content linking.
+                    Parameters are hard-coded in the action sequence and cannot be changed.</span>
+                 <a name="task_content_linking_xaction__image_71f8cad0-5efd-43e1-95e7-bba9da35879c"><!-- --></a><img id="task_content_linking_xaction__image_71f8cad0-5efd-43e1-95e7-bba9da35879c" src="images/75_xaction_content_linking_available_parm.png"/>
+            </li>
+
+            <li class="stepexpand">
+                <span>Add a parameterized condition to the query for the data table by specifying a
+                    parameter name in curly braces in the <strong>Value</strong>text box; then, provide a
+                    default value for that parameter in the <strong>Default</strong> text box. </span>
+                 
+                    <div class="note"><span class="notetitle">Note:</span> Parameterizing a query, as described here, allows you to pass
+                        values dynamically and update the chart based on events triggered by other
+                        elements of the dashboard such as a user selecting an item from a filter
+                        control or following links defined in content associated with another panel
+                        in the dashboard.</div>
+
+                
+                 
+                    <p>Under <strong>General Settings</strong>, click the data table and examine its available
+                        parameters. In the example below, there is an available parameter called <strong>TERRITORY</strong> with a default source value of EMEA. A drop-down arrow in
+                        the <strong>Source</strong> text box indicates that there is an additional value to
+                        control the available parameter. The value comes from the parameter in the
+                        action sequence.</p>
+
+                    <p><a name="task_content_linking_xaction__image_9bbb470f-48c6-4d19-b16c-faa602e0335d"><!-- --></a><img id="task_content_linking_xaction__image_9bbb470f-48c6-4d19-b16c-faa602e0335d" src="images/76_xaction_content_linking_drop_down.png"/></p>
+
+                
+            </li>
+
+            <li class="stepexpand">
+                <span>Save your dashboard. See <a href="task_saving_your_dashboard.html#saving_your_dashboard">Saving Your Dashboard</a>.</span>
+            </li>
+
+            <li class="stepexpand">
+                <span>In the action sequence file click on an object such as a bar as shown in the
+                    example above.</span>
+                 The content in the data table updates in response to the object that was
+                    clicked in the action sequence. 
+            </li>
+
+        </ol>
+
+    </div>
+
+<div>
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a href="concept_linking_to_content.html">Using Content Linking to Create Interactive Dashboards</a></div>
+</div>
+</div>
+
+</body>
+</html>

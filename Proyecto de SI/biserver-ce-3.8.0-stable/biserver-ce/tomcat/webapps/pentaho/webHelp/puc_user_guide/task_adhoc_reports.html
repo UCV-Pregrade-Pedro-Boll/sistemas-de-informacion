@@ -1,0 +1,215 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en-us" xml:lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2010"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2010"/>
+<meta name="DC.Type" content="task"/>
+<meta name="DC.Title" content="Creating An Ad Hoc Report"/>
+<meta name="DC.Relation" scheme="URI" content="topic_creating_reports.html"/>
+<meta name="DC.Creator" content="Jem Matzan"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="userguide_adhoc_reports"/>
+<link rel="stylesheet" type="text/css" href="../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../pentaho.css"/>
+<title>Creating An Ad Hoc Report</title>
+</head>
+<body id="userguide_adhoc_reports"><a name="userguide_adhoc_reports"><!-- --></a>
+
+
+    <h1 class="topictitle1">Creating An Ad Hoc Report</h1>
+
+    
+    <div>
+        <div class="section">
+            <p>Pentaho Report Designer is the most comprehensive report design tool in the Pentaho
+                BI Suite Enterprise Edition, but for preliminary report exploration or to generate a
+                report quickly use the ad hoc report wizard built into the platform. Ad hoc
+                reporting helps you quickly identify and group interesting and relevant data, apply
+                constraints to it, and generate a report. The resulting reports are viewable through
+                the built-in preview feature; through a Pentaho Reporting-based Web application; or
+                as a standalone PDF, XLS, CSV, or HTML file. To create an ad hoc report, follow
+                these steps:</p>
+
+        </div>
+
+        <ol>
+            <li class="stepexpand">
+                <span>In the <strong>File</strong> menu, select the <strong>New</strong> sub-menu, then click <strong>Report</strong>.</span>
+                 The ad hoc reporting wizard appears in a new solution browser tab.
+            </li>
+
+            <li class="stepexpand">
+                <span>In the first step of the wizard, select a <strong>Data Source</strong>. The <strong>
+                        Details</strong> table will populate with available tables and columns.</span>
+                 Data Sources are defined by your administrator.
+            </li>
+
+            <li class="stepexpand">
+                <span>In the <strong>Apply a Template</strong> field, select a predefined report template. A
+                    thumbnail preview of the template will appear in the <strong>Template Details</strong>
+                    field.</span>
+                 A template specifies a variety of properties in the report that affect its
+                    appearance, like font size and background colors for various report
+                    elements.
+            </li>
+
+            <li class="stepexpand">
+                <span>Click <strong>Next</strong>.</span>
+            </li>
+
+            <li class="stepexpand">
+                <span>In the <strong>Available Items</strong> list, select the business columns that you want
+                    to see in your report, and click and drag them to the <strong>Groups</strong>, <strong>Details</strong>, or <strong>Filters</strong> lists on the right. You must have at least
+                    one business column in the Details list for a report to be valid.</span>
+                 You can select multiple items by holding down the <strong>Ctrl</strong> key. If you want
+                    to delete an item, click the <strong>X</strong> in the upper right corner of the field the
+                    item is in; if you need to move an item up or down in the list or to other
+                    groups, click the up or down arrows at the top of the <strong>Groups</strong> list.
+            </li>
+
+            <li class="stepexpand">
+                <span>In the <strong>Preview as</strong> drop-down box, select a preview format, then click <strong>Go</strong>. When the preview appears in a new browser window or tab, verify
+                    that it contains the data you selected and that it's presented
+                    appropriately.</span>
+            </li>
+
+            <li class="stepexpand">
+                <span>Click <strong>Next</strong> when you're ready to start refining your report.</span>
+            </li>
+
+            <li class="stepexpand">
+                <span>Click the <strong>Level 1</strong> item in the <strong>Groups</strong> list. The <strong>General</strong>
+                    options list will appear on the right.</span>
+            </li>
+
+            <li class="stepexpand">
+                <span>Modify the level options to your preference.</span>
+                 By default, the <strong>Show Group Summary</strong> checkbox is selected; uncheck it if
+                    you do not want to see group summary information. The default name for the group
+                    summary uses the group name as a variable; you can change this if you like. The
+                    options in the <strong>Formatting</strong> lists determine where in the report the
+                    information in the selected level will appear.
+            </li>
+
+            <li class="stepexpand">
+                <span>Repeat the above two procedures for other levels that you configured
+                    earlier.</span>
+            </li>
+
+            <li class="stepexpand">
+                <span>Click the first item in the <strong>Details</strong> field. Three new options lists will
+                    appear on the right.</span>
+            </li>
+
+            <li class="stepexpand">
+                <span>In the <strong>Formatting</strong> field, select the numerical formatting and alignment
+                    options appropriate for your situation.</span>
+            </li>
+
+            <li class="stepexpand">
+                <span>In the <strong>Calculation</strong> list, select the function you want to use to refine
+                    the element you selected. For instance if you selected a Business Column that
+                    contains product prices, clicking on <strong>Sum</strong> would add all of the prices
+                    together.</span>
+            </li>
+
+            <li class="stepexpand">
+                <span>Click <strong>Add a Constraint</strong>. The field will expand to show the name of the
+                    element, a conditional drop-down box, a text field, and a checkbox.</span>
+            </li>
+
+            <li class="stepexpand">
+                <span>Select a conditional symbol from the drop-down box, then type in a value in the
+                    text box.</span>
+                 This specifies the exact constraint you are applying to the element, meaning
+                    that you are decreasing the amount of detail by adding a higher level of
+                    specificity.
+            </li>
+
+            <li class="stepexpand">
+                <span>Add further constraints as necessary by clicking <strong>Add a Constraint</strong> again.
+                    Remove a constraint by clicking its checkbox and then clicking the <strong>X</strong> at
+                    the top of the list.</span>
+                 If there is more than one constraint in the list, you will have the option of
+                    adding conditional operators for the constraints via a drop-down box to the left
+                    of each item in the list, meaning you can specify AND or OR conditionals on each
+                    constraint.
+            </li>
+
+            <li class="stepexpand">
+                <span>In the <strong>Sort Columns</strong> field, click <strong>Add</strong> to specify how each element
+                    in the Details list should be sorted, then select the sort order from the
+                    drop-down box.</span>
+            </li>
+
+            <li class="stepexpand">
+                <span>Repeat the above steps for any other items in the <strong>Details</strong> list.</span>
+            </li>
+
+            <li class="stepexpand">
+                <span>Click the first item in the <strong>Filters</strong> list. The <strong>Constraints</strong> list
+                    will appear on the right.</span>
+            </li>
+
+            <li class="stepexpand">
+                <span>Add constraints as necessary, per the above instructions for adding constraints
+                    to items in the Filters list.</span>
+                 For string-type Business Columns, you will have the option of searching the
+                    database tables that apply to the column. When this option is available, it is
+                    accessible via a magnifying glass icon to the right of the text box.
+            </li>
+
+            <li class="stepexpand">
+                <span>Repeat the above instructions for additional filters.</span>
+            </li>
+
+            <li class="stepexpand">
+                <span>Click <strong>Next</strong> to move on to the next screen.</span>
+            </li>
+
+            <li class="stepexpand">
+                <span>To set the header, footer, description, paper type, and page orientation,
+                    change the values accordingly.</span>
+                 PDF is the only output type that has a concept of a page, so the <strong>Page</strong>
+                    portion of the <strong>Header</strong> and <strong>Footer</strong> sections only applies to
+                    PDFs.
+            </li>
+
+            <li class="stepexpand">
+                <span>Click either the <strong>Save</strong> or <strong>Save As</strong> button to save your report, or
+                    select <strong>Save</strong> from the <strong>File</strong> menu. In the ensuing file dialog,
+                    navigate to the location you want to save the report to, type in a filename for
+                    the report, and click the checkboxes next to the file formats you want to save
+                    in.</span>
+                 
+                    <p>You can continue to modify your report after it's been saved; just click the
+                            <strong>Save</strong> button to update the saved report after you've made
+                        changes.</p>
+
+                    <div class="note"><span class="notetitle">Note:</span> The Save dialog does not list output types; instead, it pulls the
+                        currently selected preview output type. By default that is HTML, so that
+                        will also be the default format to save as. If you want to save as a
+                        different output type, select it from the Preview drop-down list before
+                        saving.</div>
+
+                
+            </li>
+
+        </ol>
+
+        <div class="section">You now have a complete ad hoc report in the format or formats you
+            specified.</div>
+
+    </div>
+
+<div>
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a href="topic_creating_reports.html">Working With Ad Hoc Reports</a></div>
+</div>
+</div>
+
+</body>
+</html>

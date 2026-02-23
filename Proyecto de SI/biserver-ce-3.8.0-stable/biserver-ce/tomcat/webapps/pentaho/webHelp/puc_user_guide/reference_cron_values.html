@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en-us" xml:lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2010"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2010"/>
+<meta name="DC.Type" content="reference"/>
+<meta name="DC.Title" content="Quartz Cron Attributes"/>
+<meta name="DC.Relation" scheme="URI" content="task_scheduling_reports.html"/>
+<meta name="DC.Creator" content="Jem Matzan"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="userguide_cron_attributes"/>
+<link rel="stylesheet" type="text/css" href="../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../pentaho.css"/>
+<title>Quartz Cron Attributes</title>
+</head>
+<body id="userguide_cron_attributes"><a name="userguide_cron_attributes"><!-- --></a>
+
+
+    <h1 class="topictitle1">Quartz Cron Attributes</h1>
+
+    
+    <div><div class="section">The Quartz cron engine supports a seven-attribute time declaration with many
+            possible values. The number format is the same for every expression, even if the values
+            are different -- it must be listed as seconds, minutes, hours, day of month, month, day
+            of week, then the year. A space separates each attribute.</div>
+<div class="section">Possible
+            values for each attribute should be mostly obvious -- 0 to 59 for seconds and minutes, 0
+            to 23 for hours, 1 to 31 for days, 1 to 12 for months, 1 to 7 for day of week, and a
+            four-digit year. Alternatively you can use three-letter values for the day of week (MON,
+            TUE, WED, THU, FRI, SAT, SUN), and three-letter values for the month (JAN, FEB, MAR,
+            APR, MAY, JUN, JUL, AUG, SEP, OCT, NOV, DEC).</div>
+<div class="section">An asterisk (*)
+            indicates <em>all values</em>, so an asterisk in the minute field would mean that the
+            report runs once every minute. You can specify a range of values with the - (dash)
+            operator, and you can specify multiple individual values with a comma. If you need to
+            excuse a value in the day of month and day of week field from a cron job, you can use
+            the question mark (?) character to indicate that this value doesn't matter. If you need
+            to split values, you can do so with the slash (/) character -- this operator literally
+            means "every," so */15 would mean "Every 15." In the day of month field, you can use the
+            # character to indicate a certain instance of a day of the month, for instance the
+            second Friday of the month would be 6#2. Lastly, you can use a capital L in the day of
+            month and day of week field to indicate "Last," as in the last day of the week. A
+            capital C in either of these fields means "Calendar," and combined with a number means
+            that the report should execute a the interval indicated by the C number according to the
+            loaded calendar. A capital W in the day of month attribute means "Weekday," which only
+            encompasses Monday through Friday. Most of these values can be combined to create
+            unusual cron schedules.</div>
+<table cellpadding="4" cellspacing="0" summary="" border="1" class="simpletableborder">
+            <tr>
+<th valign="bottom" align="left" id="d872e28">Attribute</th>
+<th valign="bottom" align="left" id="d872e31">Conditionals and Operators</th>
+</tr>
+            <tr>
+<td valign="top" headers="d872e28">Seconds</td>
+<td valign="top" headers="d872e31"> , - * /</td>
+</tr>
+
+            <tr>
+<td valign="top" headers="d872e28">Minutes</td>
+<td valign="top" headers="d872e31">, - * /</td>
+</tr>
+
+            <tr>
+<td valign="top" headers="d872e28">Hours</td>
+<td valign="top" headers="d872e31">, - * /</td>
+</tr>
+
+            <tr>
+<td valign="top" headers="d872e28">Day of month</td>
+<td valign="top" headers="d872e31">, - * ? / L W C</td>
+</tr>
+
+            <tr>
+<td valign="top" headers="d872e28">Month</td>
+<td valign="top" headers="d872e31">, - * /</td>
+</tr>
+
+            <tr>
+<td valign="top" headers="d872e28">Day of week</td>
+<td valign="top" headers="d872e31">, - * ? / L C #</td>
+</tr>
+
+            <tr>
+<td valign="top" headers="d872e28">Year</td>
+<td valign="top" headers="d872e31">, - * /</td>
+</tr>
+
+        </table>
+
+        <div class="example">
+            <p>Execute a report at 10:15 AM on every last friday of every month during the years
+                2008, 2009, and 2010:</p>
+
+            <pre class="codeblock">0 15 10 ? * 6L 2008-2010</pre>
+
+        </div>
+
+    </div>
+
+<div>
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a href="task_scheduling_reports.html">Scheduling a Report</a></div>
+</div>
+</div>
+
+</body>
+</html>

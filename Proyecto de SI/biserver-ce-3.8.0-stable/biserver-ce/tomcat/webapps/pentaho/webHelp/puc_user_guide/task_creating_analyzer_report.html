@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en-us" xml:lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2010"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2010"/>
+<meta name="DC.Type" content="task"/>
+<meta name="DC.Title" content="Creating a New Analyzer Report"/>
+<meta name="DC.Relation" scheme="URI" content="../analysis_guide/task_analyzer_simple_conditional_formatting.html"/>
+<meta name="DC.Relation" scheme="URI" content="../evaluation_getting_started/task_embellishing_analyzer_report.html"/>
+<meta name="DC.Relation" scheme="URI" content="../evaluation_getting_started/task_analyzer_adding_filter.html"/>
+<meta name="DC.Relation" scheme="URI" content="../analysis_guide/task_analyzer_parameters.html"/>
+<meta name="DC.Relation" scheme="URI" content="../evaluation_getting_started/task_exporting_the_report.html"/>
+<meta name="DC.Relation" scheme="URI" content="../analysis_guide/task_analyzer_member_properties.html"/>
+<meta name="DC.Relation" scheme="URI" content="../analysis_guide/task_analyzer_drill_down_links.html"/>
+<meta name="DC.Relation" scheme="URI" content="../analysis_guide/task_disabling_auto_refresh_report.html"/>
+<meta name="DC.Relation" scheme="URI" content="../analysis_guide/task_creating_hyperlinks_to_file_analyzer.html"/>
+<meta name="DC.Relation" scheme="URI" content="../analysis_guide/task_linking_to_url_in_analyzer.html"/>
+<meta name="DC.Creator" content="Marina Baker"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="task_creating_analyzer_report"/>
+<link rel="stylesheet" type="text/css" href="../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../pentaho.css"/>
+<title>Creating a New Analyzer Report</title>
+</head>
+<body id="task_creating_analyzer_report"><a name="task_creating_analyzer_report"><!-- --></a>
+
+
+    <h1 class="topictitle1">Creating a New Analyzer Report</h1>
+
+    
+    <div>
+        <div class="section">
+            <p>Pentaho Analyzer reports are similar to standard reports, except that they are
+                designed to be completely interactive and dynamic. Unlike standard reports which
+                tend to be static or minimally interactive after they are created, Pentaho Analyzer
+                reports allow you to explore your data dynamically and to drill down into the data
+                to discover previously hidden details. </p>
+
+            <p>In this exercise, you will be creating a report that displays the actual versus
+                budgeted expenses by region for each department in the fictitious Steel Wheels
+                company (SampleData).</p>
+
+            <p>Follow the instructions below to start creating the Analyzer report.</p>
+
+        </div>
+
+        <ol>
+            <li class="stepexpand">
+                <span>In the Pentaho User Console menubar, go to <strong>File</strong> -&gt; <strong>New</strong> and select
+                        <strong>Analyzer Report</strong>.</span>
+                 Pentaho Analyzer opens.
+            </li>
+
+            <li class="stepexpand">
+                <span>Select your <strong>Schema</strong> and <strong>Cube</strong> from the list. For the
+                    purposes of this exercise, select <strong>SampleData:Quadrant
+                    Analysis</strong>.</span>
+                 
+                    <div class="note"><span class="notetitle">Note:</span> The list of available schemas and cubes are provided by your
+                        administrator. A <strong>schema</strong> is the structure of the relational database
+                        and includes tables, fields, views, and more. A <strong>cube</strong> is a data
+                        structure that allows information in a database to be analyzed quickly and
+                        from multiple perspectives. </div>
+
+                
+            </li>
+
+            <li class="stepexpand">
+                <span>In the list of fields (on the right), click and drag <strong>Department</strong> to the
+                        <strong>Analyzer</strong> workspace in the left pane.</span>
+                 The <strong>Department</strong> column appears in the workspace. 
+            </li>
+
+            <li class="stepexpand">
+                <span>In the list of fields, click and drag <strong>Budget</strong> to the <strong>Analyzer</strong>
+                    workspace in the left pane.</span>
+                 The <strong>Budget</strong> column appears in the workspace. 
+            </li>
+
+            <li class="stepexpand">
+                <span>Right-click the <strong>Budget</strong> column to display the <strong>Edit Column</strong> dialog
+                    box. Select <strong>Column Name and Format</strong> -&gt; <strong>Currency ($)</strong> from the <strong>Format</strong> list so that your values display as dollar amounts. </span>
+            </li>
+
+            <li class="stepexpand">
+                <span>In the list of fields, click and drag <strong>Actual</strong> to the <strong>Analyzer</strong>
+                    workspace in the left pane.</span>
+                 The <strong>Actual</strong> column appears in the workspace. 
+            </li>
+
+            <li class="stepexpand">
+                <span>Right-click the <strong>Actual</strong> column to display the <strong>Edit Column</strong> dialog
+                    box. Select <strong>Column Name and Format</strong> -&gt; <strong>Currency ($)</strong> from the <strong>Format</strong> list so that your values display as dollar amounts. </span>
+            </li>
+
+            <li class="stepexpand">
+                <span>Click and drag the <strong>Region</strong> column to the report. (Read the note
+                    below.)</span>
+                 
+                    <div class="note"><span class="notetitle">Note:</span> Notice that the <strong>Region</strong> column appears in the workspace;
+                        however, you want this column to be the first column in the report. </div>
+
+                    <p>
+                        <img src="../evaluation_getting_started/images/01_region_placement.png"/>
+                    </p>
+
+                
+            </li>
+
+            <li class="stepexpand">
+                <span>In the workspace, click and drag the <strong>Region</strong> column to the left of the <strong>Department</strong> column.</span>
+                 
+                    <p>Pentaho Analyzer is designed to provide you with great flexibility when
+                        designing the visual structure of your report.</p>
+
+                    <p>
+                        <img src="../evaluation_getting_started/images/02_region_placement.png"/>
+                    </p>
+
+                
+            </li>
+
+            <li class="stepexpand">
+                <span>At this point you have a functioning report and you can view your data in chart
+                    form. Click <img src="../evaluation_getting_started/images/04_ana_chart_icon.png"/> (Switch
+                    to Chart Format) to examine your report data in a chart format. The default
+                    display is a bar chart but if you click <img src="../evaluation_getting_started/images/05_chart_down_arrow.png"/>
+                    (Choose Chart Type) you can select a different chart type to display your data.
+                </span>
+            </li>
+
+            <li class="stepexpand">
+                <span>Save your report before continuing the exercise. In the Pentaho User Console,
+                    click <img src="../evaluation_getting_started/images/03_saveas.png"/>(Save
+                    As). When the <strong>Save As</strong> dialog box appears, save your report as <strong>Regional
+                        Expense Report</strong> under <span class="filepath">/steel wheels/analysis</span> and
+                    click <strong>OK</strong>.</span>
+            </li>
+
+        </ol>
+
+    </div>
+
+<div>
+<ul class="ullinks">
+<li class="ulchildlink"><strong><a href="../analysis_guide/task_analyzer_simple_conditional_formatting.html">Simple Conditional Formatting of Measures</a></strong><br/>
+</li>
+<li class="ulchildlink"><strong><a href="../evaluation_getting_started/task_embellishing_analyzer_report.html">Enhancing the Pentaho Analyzer Report</a></strong><br/>
+</li>
+<li class="ulchildlink"><strong><a href="../evaluation_getting_started/task_analyzer_adding_filter.html">Adding Filters to an Analyzer Report</a></strong><br/>
+</li>
+<li class="ulchildlink"><strong><a href="../analysis_guide/task_analyzer_parameters.html">Adding Query Parameters to Analyzer Reports</a></strong><br/>
+</li>
+<li class="ulchildlink"><strong><a href="../evaluation_getting_started/task_exporting_the_report.html">Exporting the Analyzer Report</a></strong><br/>
+</li>
+<li class="ulchildlink"><strong><a href="../analysis_guide/task_analyzer_member_properties.html">Filtering by Member Properties</a></strong><br/>
+</li>
+<li class="ulchildlink"><strong><a href="../analysis_guide/task_analyzer_drill_down_links.html">Configuring Drill-Down Links</a></strong><br/>
+</li>
+<li class="ulchildlink"><strong><a href="../analysis_guide/task_disabling_auto_refresh_report.html">Disabling Auto Refresh Mode</a></strong><br/>
+</li>
+<li class="ulchildlink"><strong><a href="../analysis_guide/task_creating_hyperlinks_to_file_analyzer.html">Creating Hyperlinks to Pentaho Solution Repository Content</a></strong><br/>
+</li>
+<li class="ulchildlink"><strong><a href="../analysis_guide/task_linking_to_url_in_analyzer.html">Creating Hyperlinks to a URL</a></strong><br/>
+</li>
+</ul>
+</div>
+
+</body>
+</html>

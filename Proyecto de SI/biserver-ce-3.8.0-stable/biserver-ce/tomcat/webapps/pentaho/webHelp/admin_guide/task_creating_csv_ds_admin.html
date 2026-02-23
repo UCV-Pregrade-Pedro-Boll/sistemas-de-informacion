@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en-us" xml:lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2010"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2010"/>
+<meta name="DC.Type" content="task"/>
+<meta name="DC.Title" content="Creating a CSV Data Source in the Pentaho User Console"/>
+<meta name="DC.Relation" scheme="URI" content="../admin_guide/concept_using_ds_feature_in_puc.html"/>
+<meta name="DC.Relation" scheme="URI" content="../admin_guide/task_increase_csv_file_upload.html"/>
+<meta name="DC.Relation" scheme="URI" content="../admin_guide/task_changing_staging_database.html"/>
+<meta name="DC.Relation" scheme="URI" content="../admin_guide/concept_ds_model_storage.html"/>
+<meta name="DC.Creator" content="Marina Baker"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="task_create_csv_ds_admin"/>
+<link rel="stylesheet" type="text/css" href="../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../pentaho.css"/>
+<title>Creating a CSV Data Source in the Pentaho User Console</title>
+</head>
+<body id="task_create_csv_ds_admin"><a name="task_create_csv_ds_admin"><!-- --></a>
+
+
+    <h1 class="topictitle1">Creating a CSV Data Source in the Pentaho User Console</h1>
+
+    
+    <div>
+        <div class="section">
+            <p>Follow the instructions below to create a CSV-based data source. For testing
+                purposes, you can save an Excel spreadsheet as a CSV file. </p>
+
+        </div>
+
+        <ol>
+            <li class="stepexpand">
+                <span>In the <strong>Data Source Wizard</strong>, type a name that identifies your new data
+                    source in the <strong>Data Source Name</strong> field. </span>
+            </li>
+
+            <li class="stepexpand">
+                <span>Under <strong>Source Type</strong> select <strong>CSV</strong> from the list to define a CSV file
+                    as your data source and click <strong>Next</strong>.</span>
+            </li>
+
+            <li class="stepexpand">
+                <span>Click <strong>Import</strong> to open the <strong>Import File</strong> dialog box.</span>
+            </li>
+
+            <li class="stepexpand">
+                <span>Click <strong>Browse</strong> to search for your CSV file; click <strong>Import</strong> when you
+                    locate the file.</span>
+                 The Import File dialog box closes and the CSV file is uploaded to the BI
+                    Server. You can click <strong>Cancel</strong>, if necessary, and select different file.
+                        <div class="note"><span class="notetitle">Note:</span> Notice that a preview of the contents of your file appears
+                        in the lower portion of the wizard page. If items are not aligning
+                        correctly, it is because you must specify your delimiter and enclosure
+                        types. Go on to the next step.</div>
+
+            </li>
+
+            <li class="stepexpand">
+                <span>Specify the delimiter and enclosure types. Enable <strong>First row is header</strong> if
+                    the first row of your CSV file is a heading for columns in the file. </span>
+                 
+                    <a name="task_create_csv_ds_admin__image_97569d46-8352-4758-b49c-e6a3a2bc2943"><!-- --></a><img id="task_create_csv_ds_admin__image_97569d46-8352-4758-b49c-e6a3a2bc2943" src="images/a_temp1.png"/>
+                
+                 
+                    <div class="important"><span class="importanttitle">Important:</span> You must make selections under <strong>Delimiter</strong> and <strong>Enclosure</strong> for the Metadata table to build correctly. In the example
+                        line, <samp class="codeph">1,4,5,02/12/77,"String Value"</samp> the commas are
+                        delimiters and the quotation marks around "String Value" is the
+                        enclosure.</div>
+
+                
+                 The <strong>File Preview</strong> window displays the first few lines of your CSV
+                    file based on the selections you made for specifying the delimiter, enclosure,
+                    and header. Once the columns align correctly in the preview you will know that
+                    the delimiter and enclosure have been set correctly.
+            </li>
+
+            <li class="stepexpand">
+                <span>Click <strong>Next</strong> to display more details about the columns in your source file
+                    and to edit staging-related settings.</span>
+                 
+                    <div class="note"><span class="notetitle">Note:</span> Notice that all columns are enabled in this step. Click <strong>Deselect All</strong> to disable all columns. You can then select the
+                        columns that require formatting individually. Click<strong> Select All </strong>to
+                        enable all columns again, if necessary.</div>
+
+                
+            </li>
+
+            <li class="stepexpand">
+                <span>If applicable, change the <strong> Name</strong> and <strong>Type</strong> values. Use the
+                    drop-down list to display format options for dates and numeric values. Formats
+                    are auto-detected based on the contents of your data source; however, if you see
+                    a format option that is not correct, enter it manually in the appropriate <strong>Source Format</strong> text box. </span>
+                 
+                    <div class="note"><span class="notetitle">Note:</span> Refer to <a href="http://download.oracle.com/docs/cd/E17476_01/javase/1.4.2/docs/api/java/text/SimpleDateFormat.html" target="_blank">Sample Date Formats</a> for additional
+                        help formatting dates. Refer to <a href="http://download.oracle.com/docs/cd/E17476_01/javase/1.4.2/docs/api/java/text/DecimalFormat.html" target="_blank">Decimal Formats</a> for additional
+                        help formatting numbers. </div>
+
+                
+                 <strong>Length</strong> indicates the maximum number of characters allowed in a field.
+                        <strong>Precision</strong> is the number of digits after a decimal point. Drop-down
+                    lists are not enabled for certain data types such as the String data
+                    type.
+                 
+                    <a name="task_create_csv_ds_admin__image_c6ef27f2-7e82-4f44-87ad-8a0b0ca4813e"><!-- --></a><img id="task_create_csv_ds_admin__image_c6ef27f2-7e82-4f44-87ad-8a0b0ca4813e" src="images/a_temp2.png"/>
+                
+                 
+                    <div class="important"><span class="importanttitle">Important:</span> Boolean values are rendered as "true" or "false."</div>
+
+                
+            </li>
+
+            <li class="stepexpand">
+                <span>Click <strong>Show File Contents</strong> to see a sample of the data in your source
+                    file. Click <strong>OK</strong> to return to staging and make changes if necessary.</span>
+            </li>
+
+            <li class="stepexpand">
+                <span>Click <strong>Finish</strong> when you have completed your configuration and formatting
+                    tasks.</span>
+                 A success message appears indicating the number of rows being loaded
+                    into the database and that a default metadata model was created. Enable <strong>Keep
+                        default model</strong> to use the default model or click <strong>Customize model
+                        now</strong> to customize the model.
+            </li>
+
+        </ol>
+
+        <div class="section">The data in your CSV file is extracted and staged temporarily in a database table.
+            Your new data source is now available to users. To refine the data and make it more
+            accessible to users of reports, dashboards, and data tables, you must use the Data
+            Source Modeler. See <a href="task_editing_a_ds_puc.html#task_editing_a_ds_puc">Editing a Data Source in the Pentaho User Console</a>.</div>
+
+    </div>
+
+<div>
+<ul class="ullinks">
+<li class="ulchildlink"><strong><a href="../admin_guide/task_increase_csv_file_upload.html">Increasing the CSV File Upload Limit</a></strong><br/>
+</li>
+<li class="ulchildlink"><strong><a href="../admin_guide/task_changing_staging_database.html">Changing the Staging Database</a></strong><br/>
+</li>
+<li class="ulchildlink"><strong><a href="../admin_guide/concept_ds_model_storage.html">Where Models are Stored</a></strong><br/>
+</li>
+</ul>
+
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a href="../admin_guide/concept_using_ds_feature_in_puc.html">Adding a Data Source in the Pentaho User Console</a></div>
+</div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en-us" xml:lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2010"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2010"/>
+<meta name="DC.Type" content="task"/>
+<meta name="DC.Title" content="Adding a JNDI Data Connection to JBoss"/>
+<meta name="DC.Creator" content="Jem Matzan"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="task_jboss_data_source"/>
+<link rel="stylesheet" type="text/css" href="../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../pentaho.css"/>
+<title>Adding a JNDI Data Connection to JBoss</title>
+</head>
+<body id="task_jboss_data_source"><a name="task_jboss_data_source"><!-- --></a>
+
+
+    <h1 class="topictitle1">Adding a JNDI Data Connection to JBoss</h1>
+
+    
+    <div>
+        <div class="section">
+            <p>If you must use JNDI connections instead of Pentaho-managed connections for your
+                databases, follow the configuration instructions below. The preferred and much
+                simpler method of database connection management is through the Pentaho Enterprise
+                Console, but there may be instances where you want to share data connection settings
+                with other Web applications.</p>
+
+        </div>
+
+        <ol>
+            <li class="stepexpand">
+                <span>Consult your database documentation to determine the class name
+                    and connection string for your database.</span>
+            </li>
+
+            <li class="stepexpand">
+                <span>Stop the JBoss server.</span>
+            </li>
+
+            <li class="stepexpand">
+                <span>Now you need to specify a database and set a JNDI name to reference it by.
+                    These properties are specified in a data source XML file that you will create
+                    specifically for your database. Navigate to the <span class="filepath">/jboss/server/default/deploy/</span> directory.</span>
+            </li>
+
+            <li class="stepexpand">
+                <span>Open a text editor and create a file named <strong>my_datasource-ds.xml</strong>, and use this
+                    example code as a basis for its content, changing the database type, address,
+                    port, and database name, the driver class for your database (if it isn't MySQL,
+                    as in the example), and the access credentials:</span>
+                 
+                    <pre class="codeblock">&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;datasources&gt;
+    &lt;local-tx-datasource&gt;
+        &lt;!-- JNDI name of the datasource, it is prefixed with java:/ --&gt;
+        &lt;jndi-name&gt;my_jndi_datasource&lt;/jndi-name&gt;
+        &lt;connection-url&gt;jdbc:mysql://localhost:3306/myDatabaseName&lt;/connection-url&gt;
+        &lt;driver-class&gt;org.gjt.mm.mysql.Driver&lt;/driver-class&gt;
+        &lt;user-name&gt;username&lt;/user-name&gt;
+        &lt;password&gt;password&lt;/password&gt;
+    &lt;/local-tx-datasource&gt;
+&lt;/datasources&gt;</pre>
+
+                
+            </li>
+
+            <li class="stepexpand">
+                <span>Next, edit the <span class="filepath">/jboss/server/default/deploy/pentaho.war/WEB-INF/web.xml</span> file
+                    and search for this comment:</span>
+                 
+                    <pre class="codeblock">&lt;!-- insert additional resource-refs --&gt;</pre>
+
+                
+            </li>
+
+            <li class="stepexpand">
+                <span>Below the comment, create a new resource-ref that follows this example,
+                    changing the necessary details as you did previously (the res-type remains the
+                    same for all databases, so you do not need to modify that property):</span>
+                 
+                    <pre class="codeblock">&lt;resource-ref&gt;
+    &lt;description&gt;my_jndi_datasource&lt;/description&gt;
+    &lt;res-ref-name&gt;jdbc/my_jndi_datasource&lt;/res-ref-name&gt;
+    &lt;res-type&gt;javax.sql.DataSource&lt;/res-type&gt;
+    &lt;res-auth&gt;Container&lt;/res-auth&gt;
+&lt;/resource-ref&gt;</pre>
+
+                
+            </li>
+
+            <li class="stepexpand">
+                <span>Now edit the <span class="filepath">jboss-web.xml</span> file in the same directory, and
+                    search for this comment:</span>
+                 
+                    <pre class="codeblock">&lt;!-- insert additional jboss resource-refs --&gt;</pre>
+
+                
+            </li>
+
+            <li class="stepexpand">
+                <span>Below the comment, create a new resource-ref that follows this example, again
+                    changing the necessary details to match your database:</span>
+                 
+                    <pre class="codeblock">&lt;resource-ref&gt;
+    &lt;res-ref-name&gt;jdbc/my_jndi_datasource&lt;/res-ref-name&gt;
+    &lt;res-type&gt;javax.sql.DataSource&lt;/res-type&gt;
+    &lt;jndi-name&gt;java:/my_jndi_datasource&lt;/jndi-name&gt;
+&lt;/resource-ref&gt;</pre>
+
+                
+            </li>
+
+            <li class="stepexpand">
+                <span>Start the JBoss server.</span>
+            </li>
+
+        </ol>
+
+        <div class="section">You should now have access to your database through the BI Server. If you have not
+            already prepared your data for reporting and analysis through Metadata Editor and Schema
+            Workbench, you should do so now if you intend to use any elements of Pentaho Reporting
+            and Analysis.</div>
+
+    </div>
+
+
+</body>
+</html>

@@ -1,0 +1,64 @@
+<Schema name="New Schema1">
+  <Cube name="SteelWheelsSales" cache="true" enabled="true">
+    <Table name="fact_sales" alias="">
+    </Table>
+    <Dimension type="StandardDimension" foreignKey="orderlinenumber" name="Mercados">
+      <Hierarchy name="Mercados" hasAll="true" primaryKey="salesrepid">
+        <Table name="dim_salesrep">
+        </Table>
+        <Level name="Territorio" column="salesrepterritory" type="String" uniqueMembers="true" levelType="Regular" hideMemberIf="Never">
+        </Level>
+        <Level name="Pais" column="salesrepcity" type="String" uniqueMembers="true" levelType="Regular" hideMemberIf="Never">
+        </Level>
+        <Level name="Estado" column="salesrepstate" type="String" uniqueMembers="true" levelType="Regular" hideMemberIf="Never">
+        </Level>
+        <Level name="Ciudad" column="salesrepcity" type="String" uniqueMembers="true" levelType="Regular" hideMemberIf="Never">
+        </Level>
+      </Hierarchy>
+    </Dimension>
+    <Dimension type="StandardDimension" foreignKey="customerid" name="Clientes">
+      <Hierarchy name="Clientes" hasAll="true" primaryKey="customerid">
+        <Table name="dim_customer" alias="">
+        </Table>
+        <Level name="Cliente" column="customerid" type="Integer" uniqueMembers="true" levelType="Regular">
+        </Level>
+      </Hierarchy>
+    </Dimension>
+    <Dimension type="StandardDimension" foreignKey="productid" name="Productos">
+      <Hierarchy name="Productos" hasAll="true" primaryKey="productid">
+        <Table name="dim_product" alias="">
+        </Table>
+        <Level name="Linea" column="productline" type="String" uniqueMembers="true" levelType="Regular" hideMemberIf="Never">
+        </Level>
+        <Level name="Proveedor" column="productvendor" type="String" uniqueMembers="true" levelType="Regular" hideMemberIf="Never">
+        </Level>
+        <Level name="Productos" column="productname" type="String" uniqueMembers="true" levelType="Regular" hideMemberIf="Never">
+        </Level>
+      </Hierarchy>
+    </Dimension>
+    <Dimension type="TimeDimension" foreignKey="shippedtimeid" name="Tiempo">
+      <Hierarchy name="Tiempo" hasAll="true" primaryKey="timeid">
+        <Table name="dim_time">
+        </Table>
+        <Level name="A&#241;o" column="fisyear" type="Integer" uniqueMembers="true" levelType="TimeYears" hideMemberIf="Never">
+        </Level>
+        <Level name="Trimestre" column="timequarter" type="Integer" uniqueMembers="true" levelType="TimeQuarters" hideMemberIf="Never">
+        </Level>
+        <Level name="Mes" column="timemonth" type="Integer" uniqueMembers="true" levelType="TimeMonths" hideMemberIf="Never">
+        </Level>
+      </Hierarchy>
+    </Dimension>
+    <Dimension type="StandardDimension" foreignKey="status" name="Status de Orden">
+      <Hierarchy name="Status de Orden" hasAll="true" primaryKey="ordernumber">
+        <Table name="fact_sales" alias="">
+        </Table>
+        <Level name="Tipo Status" column="status" type="String" uniqueMembers="true" levelType="Regular" hideMemberIf="Never">
+        </Level>
+      </Hierarchy>
+    </Dimension>
+    <Measure name="Unidades" column="quantityordered" datatype="Integer" formatString="##,#0" aggregator="distinct-count" visible="true">
+    </Measure>
+    <Measure name="Ventas" column="totalprice" datatype="Integer" formatString="##,#0" aggregator="distinct-count" visible="true">
+    </Measure>
+  </Cube>
+</Schema>

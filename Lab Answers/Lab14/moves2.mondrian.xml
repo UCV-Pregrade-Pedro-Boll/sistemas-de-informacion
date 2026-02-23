@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Schema name="moves2">
+
+
+  <Dimension name="Start Region">
+    <Hierarchy hasAll="true" allMemberName="All Start Regions" primaryKey="state_id">
+      <Table name="statedim" alias="startregiondim"/>
+      <Level name="Start Region" column="region_name" uniqueMembers="true"/>
+      <Level name="Start State" column="state" uniqueMembers="true"/>
+    </Hierarchy>
+  </Dimension>
+  <Dimension name="End Region">
+    <Hierarchy hasAll="true" allMemberName="All End Regions" primaryKey="state_id">
+      <Table name="statedim" alias="endregiondim"/>
+      <Level name="End Region" column="region_name" uniqueMembers="true"/>
+      <Level name="End State" column="state" uniqueMembers="true"/>
+    </Hierarchy>
+  </Dimension>
+
+
+    <Cube name="moves2">
+        <Table name="movementfact"/>
+    	  <DimensionUsage name="Start Region" source="Start Region" foreignKey="start_state_id"/>
+        <DimensionUsage name="End Region" source="End Region" foreignKey="end_state_id"/>
+        <Dimension name="Time" foreignKey="weekdate">
+            <Hierarchy name="Time" hasAll="true" allMemberName="All time" primaryKey="date_date">
+                <Table name="timedim"/>
+                <Level name="Year" table="timedim" column="date_year" uniqueMembers="true"/>
+                <Level name="Quarter" table="timedim" column="date_quarter" uniqueMembers="false"/>
+                <Level name="Month" table="timedim" column="date_month" nameColumn="date_month_name" uniqueMembers="false"/>
+                <Level name="Day" table="timedim" column="date_date" uniqueMembers="true"/>
+            </Hierarchy>
+        </Dimension>
+        <Dimension name="Customer" foreignKey="cust_id">
+            <Hierarchy name="Customer" hasAll="true" allMemberName="All customer" primaryKey="cust_id">
+                <Table name="customerdim"/>
+                <Level name="Customer Region" table="customerdim" column="cust_region" uniqueMembers="true"/>
+                <Level name="Customer State" table="customerdim" column="cust_state" uniqueMembers="true"/>
+                <Level name="Customer" table="customerdim" column="cust_name" uniqueMembers="true">
+                    <Property name="Customer Number" column="cust_number"/>
+                </Level>
+            </Hierarchy>
+        </Dimension>
+        <Dimension name="Terminal" foreignKey="terminal_id">
+            <Hierarchy name="Terminal" hasAll="true" allMemberName="All terminal" primaryKey="terminal_id">
+                <Table name="terminaldim"/>
+                <Level name="Terminal" table="terminaldim" column="terminal_name" uniqueMembers="true"/>
+            </Hierarchy>
+        </Dimension>
+        <Dimension name="Move Type" foreignKey="movetype_id">
+            <Hierarchy name="Move Type" hasAll="true" allMemberName="All move type" primaryKey="movetype_id">
+                <Table name="movetypedim"/>
+                <Level name="Move Type" table="movetypedim" column="move_type_desc" uniqueMembers="true"/>
+            </Hierarchy>
+        </Dimension>
+        <Dimension name="Trip Type" foreignKey="triptype_id">
+            <Hierarchy name="Trip Type" hasAll="true" allMemberName="All trip type" primaryKey="triptype_id">
+                <Table name="triptypedim"/>
+                <Level name="Trip Type" table="triptypedim" column="trip_desc" uniqueMembers="true"/>
+            </Hierarchy>
+        </Dimension>
+        <Dimension name="Order">
+            <Hierarchy name="Order" hasAll="true" allMemberName="All order">
+                <Table name="movementfact"/>
+                <Level name="Order #" table="movementfact" column="order_number" uniqueMembers="true"/>
+            </Hierarchy>
+        </Dimension>
+        <Measure name="Gross Revenue" column="gross_rev" aggregator="sum" datatype="Integer" formatString="#,##0"/>
+        <Measure name="Gross Pay" column="gross_pay" aggregator="sum" datatype="Integer" formatString="#,##0"/>
+        <Measure name="Miles" column="miles" aggregator="sum" datatype="Integer" formatString="#,##0"/>
+        <Measure name="Loaded Miles" column="loaded_miles" aggregator="sum" datatype="Integer" formatString="#,##0"/>
+        <Measure name="Empty Miles" column="empty_miles" aggregator="sum" datatype="Integer" formatString="#,##0"/>
+        <Measure name="Move Days" column="move_days" aggregator="sum" datatype="Integer" formatString="#,##0"/>
+        <Measure name="Stops" column="stop_count" aggregator="sum" datatype="Integer" formatString="#,##0"/>
+        <Measure name="Late Stops" column="late_stop_count" aggregator="sum" datatype="Integer" formatString="#,##0"/>
+        <Measure name="Splits" column="split_count" aggregator="sum" datatype="Integer" formatString="#,##0"/>
+    	  <CalculatedMember name="Empty %" dimension="Measures">
+		<Formula>[Measures].[Empty Miles] / [Measures].[Miles]</Formula>
+		<CalculatedMemberProperty name="FORMAT_STRING" expression="Iif([Measures].[Empty %] >= .13, '|0.0%|style=red', Iif([Measures].[Empty %] >= .08, '|0.0%|style=yellow', '|0.0%|style=green'))"/>
+        </CalculatedMember>
+        <CalculatedMember name="RevPM" dimension="Measures">
+		<Formula>[Measures].[Gross Revenue] / [Measures].[Miles]</Formula>
+		<CalculatedMemberProperty name="FORMAT_STRING" expression="Iif([Measures].[RevPM] >= 1, '|$#,##0.00|style=green', '$#,##0.00')"/>
+        </CalculatedMember>
+        <CalculatedMember name="RevPLM" dimension="Measures">
+		<Formula>[Measures].[Gross Revenue] / [Measures].[Loaded Miles]</Formula>
+		<CalculatedMemberProperty name="FORMAT_STRING" expression="Iif([Measures].[RevPLM] >= 1.25, '|$#,##0.00|style=green', '$#,##0.00')"/>
+        </CalculatedMember>
+        <CalculatedMember name="Gross Profit" dimension="Measures">
+		<Formula>([Measures].[Gross Revenue]-[Measures].[Gross Pay])</Formula>
+		<CalculatedMemberProperty name="FORMAT_STRING" expression="Iif([Measures].[Gross Profit] > 0, '|$#,##0|style=green', '|$#,##0.00|style=red')"/>
+        </CalculatedMember>
+        <CalculatedMember name="ProfPM" dimension="Measures">
+		<Formula>[Measures].[Gross Profit] / [Measures].[Miles]</Formula>
+		<CalculatedMemberProperty name="FORMAT_STRING" expression="Iif([Measures].[ProfPM] >= .35, '|$#,##0.00|style=green', Iif([Measures].[ProfPM] > 0, '$#,##0.0', '|$#,##0.00|style=red'))"/>
+        </CalculatedMember>
+        <CalculatedMember name="ProfPLM" dimension="Measures">
+		<Formula>[Measures].[Gross Profit] / [Measures].[Loaded Miles]</Formula>
+		<CalculatedMemberProperty name="FORMAT_STRING" expression="Iif([Measures].[ProfPLM] >= .45, '|$#,##0.00|style=green', Iif([Measures].[ProfPLM] > 0, '$#,##0.0', '|$#,##0.00|style=red'))"/>
+        </CalculatedMember>
+    </Cube>
+</Schema>

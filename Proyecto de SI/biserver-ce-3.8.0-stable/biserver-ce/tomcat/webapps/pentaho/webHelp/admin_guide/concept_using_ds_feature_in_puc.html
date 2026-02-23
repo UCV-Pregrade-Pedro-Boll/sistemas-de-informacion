@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en-us" xml:lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2010"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2010"/>
+<meta name="DC.Type" content="concept"/>
+<meta name="DC.Title" content="Adding a Data Source in the Pentaho User Console"/>
+<meta name="DC.Relation" scheme="URI" content="../admin_guide/concept_adding_a_jdbc_driver.html"/>
+<meta name="DC.Relation" scheme="URI" content="../admin_guide/task_creating_db_ds_in_puc.html"/>
+<meta name="DC.Relation" scheme="URI" content="../admin_guide/task_creating_csv_ds_admin.html"/>
+<meta name="DC.Relation" scheme="URI" content="../admin_guide/task_editing_a_ds_puc.html"/>
+<meta name="DC.Relation" scheme="URI" content="../admin_guide/task_editing_a_data_source_connection.html"/>
+<meta name="DC.Relation" scheme="URI" content="../admin_guide/task_deleting_a_ds_connection.html"/>
+<meta name="DC.Relation" scheme="URI" content="../admin_guide/concept_deleting_ds_puc_admin.html"/>
+<meta name="DC.Creator" content="Marina Baker"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="conceptId"/>
+<link rel="stylesheet" type="text/css" href="../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../pentaho.css"/>
+<title>Adding a Data Source in the Pentaho User Console</title>
+</head>
+<body id="conceptId"><a name="conceptId"><!-- --></a>
+
+
+    <h1 class="topictitle1">Adding a Data Source in the Pentaho User Console</h1>
+
+    
+    <div>
+        <p>The Data Sources feature allows you to connect to your data quickly so that the data can
+            be used to create reports, (such as ad hoc reports, dashboards, and analyzer reports),
+            in the Pentaho User Console. For example, when CSV data is uploaded to the Pentaho BI
+            Server metadata models are automatically generated for each data source. The models can
+            be further customized to adjust field names, formatting, aggregation types, and
+            dimensional hierarchies (for Pentaho Analysis).</p>
+
+        <p>If you are running a test environment, you can quickly add, edit, and delete a relational
+            or CSV data source in the Pentaho User Console using the Data Source wizard. You can
+            restrict access to a data source by individual user or user role; by default,
+            authenticated users are limited to view-only permissions. (See "Assigning Data Source
+            Permissions for the Pentaho User Console" in the <strong>Pentaho Security Guide</strong> for more
+            information.) This means that they are limited to selecting a data source from a list of
+            available options. </p>
+
+        <div class="p">
+            <div class="note"><span class="notetitle">Note:</span> Non-administrative users of the Pentaho User Console do not see icons
+                or buttons associated with adding, editing, or deleting a data source. They are also
+                not allowed to create a data source.</div>
+
+        </div>
+
+        <p>When selecting a relational data source, users can query against the data source within
+            the scope of data defined in query you set up. If users choose a CSV-based data source,
+            data is loaded from the CSV file and staged on the Pentaho BI Server. </p>
+
+        <div class="p">The <strong>Data Source Wizard</strong>, which allows you to set up access to a relational data
+            source or CSV data source in the Pentaho User Console, is available in the following
+            instances: <br/><ul>
+                <li>When you click the <strong>New Data Source</strong> button on the Pentaho User Console
+                    Quick Launch page</li>
+
+                <li>When you select <strong>File</strong> -&gt; <strong>New</strong> -&gt; <strong>Data Sources</strong> in the Pentaho
+                    User Console menu bar</li>
+
+                <li>When you select <strong>File</strong> -&gt; <strong>Manage</strong> -&gt; <strong>Data Sources</strong> from the
+                    Pentaho User Console menu bar and click <a name="conceptId__image_4b6f64d7-7d19-4bdf-8f02-6712e0817707"><!-- --></a><img id="conceptId__image_4b6f64d7-7d19-4bdf-8f02-6712e0817707" src="images/add.png"/> (Add)</li>
+
+                <li>When you click <strong>Add</strong> in the <strong>Select a Data Source</strong> step in Ad Hoc
+                    Reports</li>
+
+                <li>When you click <strong>Create Data</strong> in charts in the Dashboard</li>
+
+                <li>When you click <a name="conceptId__image_521f1959-c3e4-4ac0-afd8-21d8d842b978"><!-- --></a><img id="conceptId__image_521f1959-c3e4-4ac0-afd8-21d8d842b978" src="images/add.png"/> (Add) as a first step of
+                    the create <strong>Data Table</strong> process </li>
+
+                <li>When you click <strong>Create New Data Source</strong> when creating a new Analyzer
+                    report</li>
+
+            </ul>
+</div>
+
+        <div class="section"><h2 class="sectiontitle">Using Pentaho Metadata Editor</h2>
+            
+            <p>In a production environment, users of the Pentaho User Console get access to data for
+                creating ad hoc reports and building dashboards from metadata models provided by an
+                administrator. Using Pentaho Metadata Editor (PME), you can restrict what data a
+                user can access down to a table, column, or row. This type of security fine-tuning,
+                and many other capabilities, are not provided by the Data Sources feature. The
+                default metadata models created when adding new data sources in the Pentaho must be
+                opened in Pentaho Metadata Editor for further customization.</p>
+
+            <p>For more information, refer to the <em>Pentaho Metadata Editor Guide</em> available in
+                the Pentaho Knowledge Base.</p>
+
+        </div>
+
+    </div>
+
+<div>
+<ul class="ullinks">
+<li class="ulchildlink"><strong><a href="../admin_guide/concept_adding_a_jdbc_driver.html">Adding a JDBC Driver</a></strong><br/>
+</li>
+<li class="ulchildlink"><strong><a href="../admin_guide/task_creating_db_ds_in_puc.html">Creating a Relational Data Source in the Pentaho User Console</a></strong><br/>
+</li>
+<li class="ulchildlink"><strong><a href="../admin_guide/task_creating_csv_ds_admin.html">Creating a CSV Data Source in the Pentaho User Console</a></strong><br/>
+</li>
+<li class="ulchildlink"><strong><a href="../admin_guide/task_editing_a_ds_puc.html">Using the Modeler to Edit a Data Source</a></strong><br/>
+</li>
+<li class="ulchildlink"><strong><a href="../admin_guide/task_editing_a_data_source_connection.html">Editing a Data Source Connection in the Pentaho User Console</a></strong><br/>
+</li>
+<li class="ulchildlink"><strong><a href="../admin_guide/task_deleting_a_ds_connection.html">Deleting a Data Source Connection in the Pentaho User Console</a></strong><br/>
+</li>
+<li class="ulchildlink"><strong><a href="../admin_guide/concept_deleting_ds_puc_admin.html">Deleting a Data Source in the Pentaho User Console</a></strong><br/>
+</li>
+</ul>
+</div>
+
+</body>
+</html>

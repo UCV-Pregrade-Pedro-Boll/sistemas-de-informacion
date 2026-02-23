@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en-us" xml:lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2010"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2010"/>
+<meta name="DC.Type" content="concept"/>
+<meta name="DC.Title" content="Adding Parameters to a Chart or Data Table Using the Query Editor"/>
+<meta name="DC.Relation" scheme="URI" content="concept_working_with_parameters.html"/>
+<meta name="DC.Creator" content="Marina Baker"/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="concept_assigning_parameters_mql"/>
+<link rel="stylesheet" type="text/css" href="../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../pentaho.css"/>
+<title>Adding Parameters to a Chart or Data Table Using the Query Editor</title>
+</head>
+<body id="concept_assigning_parameters_mql"><a name="concept_assigning_parameters_mql"><!-- --></a>
+
+
+    <h1 class="topictitle1">Adding Parameters to a Chart or Data Table Using the Query Editor</h1>
+
+    
+    <div><p>When you place a chart in a dashboard panel, you use the Query Editor to retrieve
+            data from a database for display on your chart or data table. If applicable, you can add
+            Conditions or constraints that filter the data so that the chart or data table displays
+            the information you want dashboard consumers to see. </p>
+<p>Using parameters is critical
+            if you plan on using dashboard filters or linking content in one dashboard panel to
+            content on another dashboard panel. For example, suppose you create a pie chart and you
+            want to filter details associated with an exploded pie slice in the adjoining data table
+            as shown in the example below. In this instance, you must use a parameter that allows
+            the data table to update when a dashboard consumer clicks on a pie slice. Optionally,
+            you can parameterize the query condition so that the content is updated based on a user
+            interaction, such as changing a filter value.</p>
+<p><img src="images/53_exploded_pie_slice_content_linking.png" alt="Content Linking Sample"/>
+        </p>
+<p>To create a parameter, in the <strong>Value</strong> field, type the name of the parameter
+            inside curly braces, as in <strong>{Parameter Name}</strong>. In the example below, the designer
+            created a parameter called, <em>{TERRITORY}</em>; the default value, or source, for the
+            parameter is, "NA" (North America). When a chart or data table renders, it displays data
+            associated with North America. Remember that this a <em>default value</em>. When you
+            enclose a parameter name with curly braces, you are creating a <em>parameter query</em>.
+            That means, that users can change the query dynamically by replacing the default value,
+            "NA," with a different territory acronym, (for example, EMEA), when the query
+            runs.</p>
+<a name="concept_assigning_parameters_mql__image_dc21971a-7dab-45a4-b359-042621fba6ae"><!-- --></a><img id="concept_assigning_parameters_mql__image_dc21971a-7dab-45a4-b359-042621fba6ae" src="images/49_filterparm_sample.png"/>
+        <p>You can define two values by adding a pipe (|) between the values, as in NA|EMEA.</p>
+<p>Suppose a dashboard designer chooses to limit the data to North America (NA)
+            exclusively? In this instance, he or she would not include the curly braces around the
+            letter "NA," and <strong>Default</strong> (value) disabled. This is an example of a static
+            query.</p>
+
+        <a name="concept_assigning_parameters_mql__image_dc480075-3615-42b2-b5f1-972899af7890"><!-- --></a><img id="concept_assigning_parameters_mql__image_dc480075-3615-42b2-b5f1-972899af7890" src="images/60_filterparm2_sample.png"/>
+    </div>
+
+<div>
+<div class="familylinks">
+<div class="parentlink"><strong>Parent topic:</strong> <a href="concept_working_with_parameters.html">Working with Parameters</a></div>
+</div>
+</div>
+
+</body>
+</html>

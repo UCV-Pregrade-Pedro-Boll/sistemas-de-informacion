@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en-us" xml:lang="en-us">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="copyright" content="(C) Copyright 2010"/>
+<meta name="DC.rights.owner" content="(C) Copyright 2010"/>
+<meta name="DC.Type" content="reference"/>
+<meta name="DC.Title" content="Appendix: List of JDBC Class Names"/>
+<meta name="abstract" content="A comprehensive list of JDBC databases and their associated class names and connection strings."/>
+<meta name="description" content="A comprehensive list of JDBC databases and their associated class names and connection strings."/>
+<meta name="DC.Format" content="XHTML"/>
+<meta name="DC.Identifier" content="manual_install_jdbc_classes"/>
+<link rel="stylesheet" type="text/css" href="../commonltr.css"/>
+<link rel="stylesheet" type="text/css" href="../pentaho.css"/>
+<title>Appendix: List of JDBC Class Names</title>
+</head>
+<body id="manual_install_jdbc_classes"><a name="manual_install_jdbc_classes"><!-- --></a>
+
+
+    <h1 class="topictitle1">Appendix: List of JDBC Class Names</h1>
+
+    
+    <div><p>A comprehensive list of JDBC databases and their associated class names and
+        connection strings.</p>
+
+        <div class="section">
+            <div class="note"><span class="notetitle">Note:</span> The table below may have forced line breaks to improve readability in some
+                formats.</div>
+
+        </div>
+
+        <table cellpadding="4" cellspacing="0" summary="" border="1" class="simpletableborder">
+            <tr>
+<th valign="bottom" align="left" id="d92e23">Database name</th>
+<th valign="bottom" align="left" id="d92e26">Connection string</th>
+<th valign="bottom" align="left" id="d92e29">Class name</th>
+</tr>
+            <tr>
+<td valign="top" headers="d92e23">IBM DB2</td>
+<td valign="top" headers="d92e26">jdbc:db2://hostname:port/databasename</td>
+<td valign="top" headers="d92e29">COM.ibm.db2.jdbc.app.​DB2Driver</td>
+</tr>
+
+            <tr>
+<td valign="top" headers="d92e23">JDBC-ODBC Bridge</td>
+<td valign="top" headers="d92e26">jdbc:odbc:databasename</td>
+<td valign="top" headers="d92e29">sun.jdbc.odbc.​JdbcOdbcDriver</td>
+</tr>
+
+            <tr>
+<td valign="top" headers="d92e23">Microsoft SQL Server</td>
+<td valign="top" headers="d92e26">jdbc:weblogic:mssqlserver4:​databasename​@hostname:port</td>
+<td valign="top" headers="d92e29">weblogic.jdbc.mssqlserver4.​Driver</td>
+</tr>
+
+            <tr>
+<td valign="top" headers="d92e23">Sybase (jConnect 5.2)</td>
+<td valign="top" headers="d92e26"> jdbc:sybase:Tds:​hostname:port</td>
+<td valign="top" headers="d92e29">com.sybase.jdbc2.jdbc.​SybDriver</td>
+</tr>
+
+            <tr>
+<td valign="top" headers="d92e23">Sybase (jConnect 4.2 and earlier)</td>
+<td valign="top" headers="d92e26">jdbc:sybase:Tds:​hostname:port</td>
+<td valign="top" headers="d92e29">com.sybase.jdbc.SybDriver</td>
+</tr>
+
+            <tr>
+<td valign="top" headers="d92e23">PostgreSQL (v7.0 and later)</td>
+<td valign="top" headers="d92e26">jdbc:postgresql://hostname:port/databasename</td>
+<td valign="top" headers="d92e29">org.postgresql.Driver</td>
+</tr>
+
+            <tr>
+<td valign="top" headers="d92e23">PostgreSQL (v6.5 and earlier)</td>
+<td valign="top" headers="d92e26">jdbc:postgresql://hostname:port/databasename</td>
+<td valign="top" headers="d92e29">postgresql.Driver</td>
+</tr>
+
+            <tr>
+<td valign="top" headers="d92e23">Oracle OCI 9i</td>
+<td valign="top" headers="d92e26">jdbc:oracle:oci:@SID</td>
+<td valign="top" headers="d92e29">oracle.jdbc.driver.​OracleDriver</td>
+</tr>
+
+            <tr>
+<td valign="top" headers="d92e23">Oracle OCI 8i</td>
+<td valign="top" headers="d92e26">jdbc:oracle:oci8:@SID</td>
+<td valign="top" headers="d92e29">oracle.jdbc.driver.​OracleDriver</td>
+</tr>
+
+            <tr>
+<td valign="top" headers="d92e23">MySQL (MM.MySQL Driver)</td>
+<td valign="top" headers="d92e26">jdbc:mysql://hostname:port/databasename</td>
+<td valign="top" headers="d92e29">org.gjt.mm.mysql.Driver</td>
+</tr>
+
+            <tr>
+<td valign="top" headers="d92e23">Microsoft SQL Server 2000 (Microsoft Driver)</td>
+<td valign="top" headers="d92e26">jdbc:microsoft:sqlserver://hostname:port​[;DatabaseName​=databasename]</td>
+<td valign="top" headers="d92e29">com.microsoft.sqlserver.​jdbc.SQLServerDriver</td>
+</tr>
+
+            <tr>
+<td valign="top" headers="d92e23">Microsoft SQL Server (Sprinta Driver)</td>
+<td valign="top" headers="d92e26">jdbc:inetdae:hostname:port?database=databasename</td>
+<td valign="top" headers="d92e29">com.inet.tds.​TdsDriver</td>
+</tr>
+
+            <tr>
+<td valign="top" headers="d92e23">Microsoft SQL Server (JTurbo Driver)</td>
+<td valign="top" headers="d92e26">jdbc:JTurbo://hostname:port/databasename</td>
+<td valign="top" headers="d92e29">com.ashna.jturbo.driver.​Driver</td>
+</tr>
+
+            <tr>
+<td valign="top" headers="d92e23">HSQLDB (v1.3 and later)</td>
+<td valign="top" headers="d92e26">jdbc:HypersonicSQL:​databasename</td>
+<td valign="top" headers="d92e29">org.hsql.jdbcDriver</td>
+</tr>
+
+            <tr>
+<td valign="top" headers="d92e23">HSQLDB (v1.2 and earlier)</td>
+<td valign="top" headers="d92e26">jdbc:HypersonicSQL:​databasename</td>
+<td valign="top" headers="d92e29">hSql.hDriver</td>
+</tr>
+
+            <tr>
+<td valign="top" headers="d92e23">Interbase (InterClient Driver)</td>
+<td valign="top" headers="d92e26">jdbc:interbase://hostname/databasename</td>
+<td valign="top" headers="d92e29">interbase.interclient.Driver</td>
+</tr>
+
+            <tr>
+<td valign="top" headers="d92e23">InstantDB (v3.14 and later)</td>
+<td valign="top" headers="d92e26">jdbc:idb:databasename</td>
+<td valign="top" headers="d92e29">org.enhydra.instantdb.​jdbc.idbDriver</td>
+</tr>
+
+            <tr>
+<td valign="top" headers="d92e23">InstantDB (v3.13 and earlier)</td>
+<td valign="top" headers="d92e26">jdbc:idb:databasename</td>
+<td valign="top" headers="d92e29">jdbc.idbDriver</td>
+</tr>
+
+            <tr>
+<td valign="top" headers="d92e23">Informix Dynamic Server</td>
+<td valign="top" headers="d92e26">jdbc:informix-sqli://hostname:port/databasename:​INFORMIXSERVER​=servername</td>
+<td valign="top" headers="d92e29">com.informix.jdbc.​IfxDriver</td>
+</tr>
+
+            <tr>
+<td valign="top" headers="d92e23">IDS Server</td>
+<td valign="top" headers="d92e26">jdbc:ids://hostname:port/conn?​dsn='ODBC_DSN_NAME'</td>
+<td valign="top" headers="d92e29">ids.sql.IDSDriver</td>
+</tr>
+
+            <tr>
+<td valign="top" headers="d92e23">Firebird (JCA/JDBC Driver)</td>
+<td valign="top" headers="d92e26">jdbc:firebirdsql:[//hostname[:port]/]​databasename</td>
+<td valign="top" headers="d92e29">org.firebirdsql.jdbc​FBDriver</td>
+</tr>
+
+            <tr>
+<td valign="top" headers="d92e23">Cloudscape RMI</td>
+<td valign="top" headers="d92e26">jdbc:rmi://hostname:port/jdbc:​cloudscape:​databasename</td>
+<td valign="top" headers="d92e29">RmiJdbc.RJDriver</td>
+</tr>
+
+            <tr>
+<td valign="top" headers="d92e23">Cloudscape</td>
+<td valign="top" headers="d92e26">jdbc:cloudscape:​databasename</td>
+<td valign="top" headers="d92e29">COM.cloudscape.core.​JDBCDriver</td>
+</tr>
+
+            <tr>
+<td valign="top" headers="d92e23">PointBase Embedded Server</td>
+<td valign="top" headers="d92e26">jdbc:pointbase://embedded​[:port]​/databasename</td>
+<td valign="top" headers="d92e29">com.pointbase.jdbc.​jdbcUniversalDriver</td>
+</tr>
+
+            <tr>
+<td valign="top" headers="d92e23">Oracle Thin</td>
+<td valign="top" headers="d92e26">jdbc:oracle:thin:​@hostname:port:SID</td>
+<td valign="top" headers="d92e29">oracle.jdbc.driver.​OracleDriver</td>
+</tr>
+
+        </table>
+
+    </div>
+
+
+</body>
+</html>

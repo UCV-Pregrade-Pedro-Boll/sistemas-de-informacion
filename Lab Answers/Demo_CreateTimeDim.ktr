@@ -1,0 +1,1011 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<transformation>
+  <info>
+    <name>CreateTimeDim</name>
+    <description/>
+    <extended_description/>
+    <trans_version/>
+    <directory>&#47;</directory>
+    <log>
+      <read/>
+      <write/>
+      <input/>
+      <output/>
+      <update/>
+      <rejected/>
+      <connection/>
+      <table/>
+      <use_batchid>Y</use_batchid>
+      <use_logfield>N</use_logfield>
+    </log>
+    <maxdate>
+      <connection/>
+      <table/>
+      <field/>
+      <offset>0.0</offset>
+      <maxdiff>0.0</maxdiff>
+    </maxdate>
+    <size_rowset>350</size_rowset>
+    <sleep_time_empty>1</sleep_time_empty>
+    <sleep_time_full>1</sleep_time_full>
+    <unique_connections>N</unique_connections>
+    <feedback_shown>Y</feedback_shown>
+    <feedback_size>5000</feedback_size>
+    <using_thread_priorities>Y</using_thread_priorities>
+    <shared_objects_file/>
+    <dependencies>
+    </dependencies>
+    <partitionschemas>
+    </partitionschemas>
+    <slaveservers>
+    </slaveservers>
+    <clusterschemas>
+    </clusterschemas>
+  <modified_user/>
+  <modified_date>2007&#47;12&#47;12 13:27:20.968</modified_date>
+  </info>
+  <notepads>
+    <notepad>
+      <note>The sort ensure that rows 
+are inserted in date order.
+
+This could optimze query access later.</note>
+      <xloc>673</xloc>
+      <yloc>269</yloc>
+      <width>229</width>
+      <heigth>74</heigth>
+    </notepad>
+  </notepads>
+  <connection>
+    <name>CentralGerelca</name>
+    <server>localhost</server>
+    <type>MYSQL</type>
+    <access>Native</access>
+    <database>central_gerelca</database>
+    <port>3306</port>
+    <username>root</username>
+    <password>Encrypted 2be98afc86aa7f2e4cb79ce10cc9da0ce</password>
+    <servername/>
+    <data_tablespace/>
+    <index_tablespace/>
+    <attributes>
+      <attribute><code>EXTRA_OPTION_MYSQL.defaultFetchSize</code><attribute>500</attribute></attribute>
+      <attribute><code>EXTRA_OPTION_MYSQL.useCursorFetch</code><attribute>true</attribute></attribute>
+      <attribute><code>FORCE_IDENTIFIERS_TO_LOWERCASE</code><attribute>N</attribute></attribute>
+      <attribute><code>FORCE_IDENTIFIERS_TO_UPPERCASE</code><attribute>N</attribute></attribute>
+      <attribute><code>INITIAL_POOL_SIZE</code><attribute>5</attribute></attribute>
+      <attribute><code>IS_CLUSTERED</code><attribute>N</attribute></attribute>
+      <attribute><code>MAXIMUM_POOL_SIZE</code><attribute>10</attribute></attribute>
+      <attribute><code>MSSQL_DOUBLE_DECIMAL_SEPARATOR</code><attribute>N</attribute></attribute>
+      <attribute><code>PORT_NUMBER</code><attribute>3306</attribute></attribute>
+      <attribute><code>QUOTE_ALL_FIELDS</code><attribute>N</attribute></attribute>
+      <attribute><code>STREAM_RESULTS</code><attribute>Y</attribute></attribute>
+      <attribute><code>USE_POOLING</code><attribute>N</attribute></attribute>
+    </attributes>
+  </connection>
+  <connection>
+    <name>GerelcaDW</name>
+    <server>localhost</server>
+    <type>MYSQL</type>
+    <access>Native</access>
+    <database>gerelca_dw</database>
+    <port>3306</port>
+    <username>root</username>
+    <password>Encrypted 2be98afc86aa7f2e4cb79ce10cc9da0ce</password>
+    <servername/>
+    <data_tablespace/>
+    <index_tablespace/>
+    <attributes>
+      <attribute><code>EXTRA_OPTION_MYSQL.defaultFetchSize</code><attribute>500</attribute></attribute>
+      <attribute><code>EXTRA_OPTION_MYSQL.useCursorFetch</code><attribute>true</attribute></attribute>
+      <attribute><code>FORCE_IDENTIFIERS_TO_LOWERCASE</code><attribute>N</attribute></attribute>
+      <attribute><code>FORCE_IDENTIFIERS_TO_UPPERCASE</code><attribute>N</attribute></attribute>
+      <attribute><code>INITIAL_POOL_SIZE</code><attribute>5</attribute></attribute>
+      <attribute><code>IS_CLUSTERED</code><attribute>N</attribute></attribute>
+      <attribute><code>MAXIMUM_POOL_SIZE</code><attribute>10</attribute></attribute>
+      <attribute><code>MSSQL_DOUBLE_DECIMAL_SEPARATOR</code><attribute>N</attribute></attribute>
+      <attribute><code>PORT_NUMBER</code><attribute>3306</attribute></attribute>
+      <attribute><code>QUOTE_ALL_FIELDS</code><attribute>N</attribute></attribute>
+      <attribute><code>STREAM_RESULTS</code><attribute>Y</attribute></attribute>
+      <attribute><code>USE_POOLING</code><attribute>N</attribute></attribute>
+    </attributes>
+  </connection>
+  <connection>
+    <name>ol_olap</name>
+    <server>localhost</server>
+    <type>POSTGRESQL</type>
+    <access>Native</access>
+    <database>ol_olap</database>
+    <port>5432</port>
+    <username>ol_olap</username>
+    <password>Encrypted 2be98afc86aa7f2e4cb16a24fd19eaeca</password>
+    <servername/>
+    <data_tablespace/>
+    <index_tablespace/>
+    <attributes>
+      <attribute><code>EXTRA_OPTION_MYSQL.defaultFetchSize</code><attribute>500</attribute></attribute>
+      <attribute><code>EXTRA_OPTION_MYSQL.useCursorFetch</code><attribute>true</attribute></attribute>
+      <attribute><code>PORT_NUMBER</code><attribute>5432</attribute></attribute>
+    </attributes>
+  </connection>
+  <order>
+  <hop> <from>10 Years</from><to>Year number</to><enabled>Y</enabled> </hop>  <hop> <from>12 Months</from><to>month number</to><enabled>Y</enabled> </hop>  <hop> <from>Year number</from><to>Join Rows (cartesian product)</to><enabled>Y</enabled> </hop>  <hop> <from>month number</from><to>Join Rows (cartesian product)</to><enabled>Y</enabled> </hop>  <hop> <from>31 days</from><to>day number</to><enabled>Y</enabled> </hop>  <hop> <from>day number</from><to>Join Rows (cartesian product)</to><enabled>Y</enabled> </hop>  <hop> <from>Join Rows (cartesian product)</from><to>BuildDateInfo</to><enabled>Y</enabled> </hop>  <hop> <from>Filter rows</from><to>InvalidDateIgnore</to><enabled>Y</enabled> </hop>  <hop> <from>Filter rows</from><to>Value Mapper</to><enabled>Y</enabled> </hop>  <hop> <from>SeasonsSpreadsheet</from><to>JoinWithSeason</to><enabled>Y</enabled> </hop>  <hop> <from>JoinWithSeason</from><to>AddHolidayFlagConstant</to><enabled>Y</enabled> </hop>  <hop> <from>AddHolidayFlagConstant</from><to>Select values</to><enabled>Y</enabled> </hop>  <hop> <from>Select values</from><to>Insert &#47; Update</to><enabled>Y</enabled> </hop>  <hop> <from>BuildDateInfo</from><to>Sort rows</to><enabled>Y</enabled> </hop>  <hop> <from>Sort rows</from><to>Filter rows</to><enabled>Y</enabled> </hop>  <hop> <from>Value Mapper</from><to>Calculate Day of Week of</to><enabled>Y</enabled> </hop>  <hop> <from>Calculate Day of Week of</from><to>JoinWithSeason</to><enabled>Y</enabled> </hop>  </order>
+  <step>
+    <name>10 Years</name>
+    <type>RowGenerator</type>
+    <description/>
+    <distribute>Y</distribute>
+    <copies>1</copies>
+         <partitioning>
+           <method>none</method>
+           <field_name/>
+           <schema_name/>
+           </partitioning>
+    <fields>
+      </fields>
+    <limit>10</limit>
+     <cluster_schema/>
+    <GUI>
+      <xloc>95</xloc>
+      <yloc>76</yloc>
+      <draw>Y</draw>
+      </GUI>
+    </step>
+
+  <step>
+    <name>12 Months</name>
+    <type>RowGenerator</type>
+    <description/>
+    <distribute>Y</distribute>
+    <copies>1</copies>
+         <partitioning>
+           <method>none</method>
+           <field_name/>
+           <schema_name/>
+           </partitioning>
+    <fields>
+      </fields>
+    <limit>12</limit>
+     <cluster_schema/>
+    <GUI>
+      <xloc>98</xloc>
+      <yloc>200</yloc>
+      <draw>Y</draw>
+      </GUI>
+    </step>
+
+  <step>
+    <name>31 days</name>
+    <type>RowGenerator</type>
+    <description/>
+    <distribute>Y</distribute>
+    <copies>1</copies>
+         <partitioning>
+           <method>none</method>
+           <field_name/>
+           <schema_name/>
+           </partitioning>
+    <fields>
+      </fields>
+    <limit>31</limit>
+     <cluster_schema/>
+    <GUI>
+      <xloc>98</xloc>
+      <yloc>317</yloc>
+      <draw>Y</draw>
+      </GUI>
+    </step>
+
+  <step>
+    <name>AddHolidayFlagConstant</name>
+    <type>Constant</type>
+    <description/>
+    <distribute>Y</distribute>
+    <copies>1</copies>
+         <partitioning>
+           <method>none</method>
+           <field_name/>
+           <schema_name/>
+           </partitioning>
+    <fields>
+      <field>
+        <name>holiday_flag</name>
+        <type>String</type>
+        <format/>
+        <currency/>
+        <decimal/>
+        <group/>
+        <nullif>N</nullif>
+        <length>1</length>
+        <precision>-1</precision>
+        </field>
+      </fields>
+     <cluster_schema/>
+    <GUI>
+      <xloc>532</xloc>
+      <yloc>691</yloc>
+      <draw>Y</draw>
+      </GUI>
+    </step>
+
+  <step>
+    <name>BuildDateInfo</name>
+    <type>ScriptValue</type>
+    <description/>
+    <distribute>Y</distribute>
+    <copies>1</copies>
+         <partitioning>
+           <method>none</method>
+           <field_name/>
+           <schema_name/>
+           </partitioning>
+    <script>var dt = new Date();
+var yr = Year.getInteger();
+var mth = Month.getInteger()-1;
+var mth2 = mth;
+var yr2 = yr;
+var dy = Day.getInteger();
+var lastday = 0;
+var dow = 0, qtr=0, weekday=&apos; &apos;, weekend=&apos; &apos;;
+&#47;* var doy = 0, dow = 0, woy=0, qtr=0, weekday=&apos; &apos;, weekend=&apos; &apos;; *&#47;
+var yrmth = &apos; &apos;;
+var str = new String();
+str=&quot;0&quot;+Month.getString();
+if (mth==11) 
+{
+  mth2=0;
+  yr2++;
+}
+else
+{
+  mth2++;
+}
+dt.setFullYear(yr2,mth2,1);
+lastday=dt.getDate(dt.setDate(0));
+if (dy &lt;= lastday)
+{
+dt.setFullYear(yr, mth, dy);
+&#47;*
+doy = ((Date.UTC(yr, mth, dy) - Date.UTC(yr, 0 , 0)) &#47; 86400000 +1);
+*&#47;
+dow = dt.getDay();
+
+if (dow==0 || dow==6) 
+{ 
+  weekend=&apos;Y&apos;
+  weekday=&apos;N&apos;
+}
+else
+{
+  weekend=&apos;N&apos;
+  weekday=&apos;Y&apos;
+};
+&#47;*
+woy = Math.floor(doy&#47;7)+1;
+*&#47;
+qoy=1;
+if (mth &gt; 2)
+  qoy=2;
+if (mth &gt; 5)
+  qoy=3;
+if (mth &gt; 8)
+  qoy=4;
+&#47;* remove time *&#47;
+dt.setHours(0,0,0,0);
+ 
+&#47;* calcualte week start&#47;end dates *&#47;
+wsd = new Date(dt.valueOf()).setDate(dt.getDate()-dow);
+wed = new Date(dt.valueOf()).setDate(dt.getDate()+(6-dow));
+yrmth=Year.getString();
+yrmth+=&apos;-&apos;;
+yrmth+=str.substr(str.length-2,2);
+ 
+}
+else &#47;* invalid date *&#47;
+{
+dt=null;
+}</script>
+    <fields>      <field>        <name>qoy</name>
+        <rename>qoy</rename>
+        <type>Integer</type>
+        <length>9</length>
+        <precision>0</precision>
+        </field>      <field>        <name>weekday</name>
+        <rename>weekday</rename>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        </field>      <field>        <name>dt</name>
+        <rename>dt</rename>
+        <type>Date</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        </field>      <field>        <name>weekend</name>
+        <rename>weekend</rename>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        </field>      <field>        <name>wsd</name>
+        <rename>wsd</rename>
+        <type>Date</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        </field>      <field>        <name>wed</name>
+        <rename>wed</rename>
+        <type>Date</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        </field>      <field>        <name>yrmth</name>
+        <rename>yrmth</rename>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        </field>      </fields>     <cluster_schema/>
+    <GUI>
+      <xloc>604</xloc>
+      <yloc>207</yloc>
+      <draw>Y</draw>
+      </GUI>
+    </step>
+
+  <step>
+    <name>Calculate Day of Week of</name>
+    <type>Calculator</type>
+    <description/>
+    <distribute>Y</distribute>
+    <copies>1</copies>
+         <partitioning>
+           <method>none</method>
+           <field_name/>
+           <schema_name/>
+           </partitioning>
+       <calculation><field_name>doy</field_name>
+<calc_type>DAY_OF_YEAR</calc_type>
+<field_a>dt</field_a>
+<field_b/>
+<field_c/>
+<value_type>-</value_type>
+<value_length>-1</value_length>
+<value_precision>-1</value_precision>
+<remove>N</remove>
+</calculation>
+       <calculation><field_name>woy</field_name>
+<calc_type>WEEK_OF_YEAR</calc_type>
+<field_a>dt</field_a>
+<field_b/>
+<field_c/>
+<value_type>-</value_type>
+<value_length>-1</value_length>
+<value_precision>-1</value_precision>
+<remove>N</remove>
+</calculation>
+       <calculation><field_name>dow</field_name>
+<calc_type>DAY_OF_WEEK</calc_type>
+<field_a>dt</field_a>
+<field_b/>
+<field_c/>
+<value_type>-</value_type>
+<value_length>-1</value_length>
+<value_precision>-1</value_precision>
+<remove>N</remove>
+</calculation>
+     <cluster_schema/>
+    <GUI>
+      <xloc>530</xloc>
+      <yloc>534</yloc>
+      <draw>Y</draw>
+      </GUI>
+    </step>
+
+  <step>
+    <name>Filter rows</name>
+    <type>FilterRows</type>
+    <description/>
+    <distribute>Y</distribute>
+    <copies>1</copies>
+         <partitioning>
+           <method>none</method>
+           <field_name/>
+           <schema_name/>
+           </partitioning>
+<send_true_to>Value Mapper</send_true_to>
+<send_false_to>InvalidDateIgnore</send_false_to>
+    <compare>
+<condition>
+ <negated>N</negated>
+ <conditions>
+  <condition>
+   <negated>N</negated>
+   <operator>AND</operator>
+   <leftvalue>dt</leftvalue>
+   <function>IS NOT NULL</function>
+   <rightvalue/>
+   </condition>
+  </conditions>
+ </condition>
+    </compare>
+     <cluster_schema/>
+    <GUI>
+      <xloc>606</xloc>
+      <yloc>357</yloc>
+      <draw>Y</draw>
+      </GUI>
+    </step>
+
+  <step>
+    <name>Insert &#47; Update</name>
+    <type>InsertUpdate</type>
+    <description/>
+    <distribute>Y</distribute>
+    <copies>1</copies>
+         <partitioning>
+           <method>none</method>
+           <field_name/>
+           <schema_name/>
+           </partitioning>
+    <connection>ol_olap</connection>
+    <commit>100</commit>
+    <update_bypassed>Y</update_bypassed>
+    <lookup>
+      <schema/>
+      <table>timedim</table>
+      <key>
+        <name>date_date</name>
+        <field>date_date</field>
+        <condition>=</condition>
+        <name2/>
+      </key>
+      <value>
+        <name>date_year</name>
+        <rename>date_year</rename>
+        <update>N</update>
+      </value>
+      <value>
+        <name>date_month</name>
+        <rename>date_month</rename>
+        <update>N</update>
+      </value>
+      <value>
+        <name>day_of_week</name>
+        <rename>day_of_week</rename>
+        <update>N</update>
+      </value>
+      <value>
+        <name>day_of_year</name>
+        <rename>day_of_year</rename>
+        <update>N</update>
+      </value>
+      <value>
+        <name>date_week</name>
+        <rename>date_week</rename>
+        <update>N</update>
+      </value>
+      <value>
+        <name>date_quarter</name>
+        <rename>date_quarter</rename>
+        <update>N</update>
+      </value>
+      <value>
+        <name>weekday_flag</name>
+        <rename>weekday_flag</rename>
+        <update>N</update>
+      </value>
+      <value>
+        <name>weekend_flag</name>
+        <rename>weekend_flag</rename>
+        <update>N</update>
+      </value>
+      <value>
+        <name>week_start_date</name>
+        <rename>week_start_date</rename>
+        <update>N</update>
+      </value>
+      <value>
+        <name>week_end_date</name>
+        <rename>week_end_date</rename>
+        <update>N</update>
+      </value>
+      <value>
+        <name>year_month</name>
+        <rename>year_month</rename>
+        <update>N</update>
+      </value>
+      <value>
+        <name>date_month_name</name>
+        <rename>date_month_name</rename>
+        <update>N</update>
+      </value>
+      <value>
+        <name>season</name>
+        <rename>season</rename>
+        <update>N</update>
+      </value>
+      <value>
+        <name>holiday_flag</name>
+        <rename>holiday_flag</rename>
+        <update>N</update>
+      </value>
+      <value>
+        <name>date_date</name>
+        <rename>date_date</rename>
+        <update>N</update>
+      </value>
+    </lookup>
+     <cluster_schema/>
+    <GUI>
+      <xloc>312</xloc>
+      <yloc>785</yloc>
+      <draw>Y</draw>
+      </GUI>
+    </step>
+
+  <step>
+    <name>InvalidDateIgnore</name>
+    <type>Dummy</type>
+    <description/>
+    <distribute>Y</distribute>
+    <copies>1</copies>
+         <partitioning>
+           <method>none</method>
+           <field_name/>
+           <schema_name/>
+           </partitioning>
+     <cluster_schema/>
+    <GUI>
+      <xloc>729</xloc>
+      <yloc>460</yloc>
+      <draw>Y</draw>
+      </GUI>
+    </step>
+
+  <step>
+    <name>Join Rows (cartesian product)</name>
+    <type>JoinRows</type>
+    <description/>
+    <distribute>Y</distribute>
+    <copies>1</copies>
+         <partitioning>
+           <method>none</method>
+           <field_name/>
+           <schema_name/>
+           </partitioning>
+      <directory>%%java.io.tmpdir%%</directory>
+      <prefix>out</prefix>
+      <cache_size>500</cache_size>
+      <main/>
+    <compare>
+<condition>
+ <negated>N</negated>
+ <leftvalue/>
+ <function>=</function>
+ <rightvalue/>
+ </condition>
+    </compare>
+     <cluster_schema/>
+    <GUI>
+      <xloc>442</xloc>
+      <yloc>205</yloc>
+      <draw>Y</draw>
+      </GUI>
+    </step>
+
+  <step>
+    <name>JoinWithSeason</name>
+    <type>JoinRows</type>
+    <description/>
+    <distribute>Y</distribute>
+    <copies>1</copies>
+         <partitioning>
+           <method>none</method>
+           <field_name/>
+           <schema_name/>
+           </partitioning>
+      <directory>%%java.io.tmpdir%%</directory>
+      <prefix>out</prefix>
+      <cache_size>500</cache_size>
+      <main>Value Mapper</main>
+    <compare>
+<condition>
+ <negated>N</negated>
+ <conditions>
+  <condition>
+   <negated>N</negated>
+   <leftvalue>dt</leftvalue>
+   <function>&gt;=</function>
+   <rightvalue>start</rightvalue>
+   </condition>
+  <condition>
+   <negated>N</negated>
+   <operator>AND</operator>
+   <leftvalue>dt</leftvalue>
+   <function>&lt;=</function>
+   <rightvalue>end</rightvalue>
+   </condition>
+  </conditions>
+ </condition>
+    </compare>
+     <cluster_schema/>
+    <GUI>
+      <xloc>532</xloc>
+      <yloc>605</yloc>
+      <draw>Y</draw>
+      </GUI>
+    </step>
+
+  <step>
+    <name>SeasonsSpreadsheet</name>
+    <type>ExcelInput</type>
+    <description/>
+    <distribute>Y</distribute>
+    <copies>1</copies>
+         <partitioning>
+           <method>none</method>
+           <field_name/>
+           <schema_name/>
+           </partitioning>
+    <header>Y</header>
+    <noempty>Y</noempty>
+    <stoponempty>N</stoponempty>
+    <filefield/>
+    <sheetfield/>
+    <sheetrownumfield/>
+    <rownumfield/>
+    <sheetfield/>
+    <filefield/>
+    <limit>0</limit>
+    <encoding/>
+    <accept_filenames>N</accept_filenames>
+    <accept_field/>
+    <accept_stepname/>
+    <file>
+      <name>${Internal.Transformation.Filename.Directory}\..\support_data\seasons.xls</name>
+      <filemask/>
+      <file_required>N</file_required>
+      </file>
+    <fields>
+      <field>
+        <name>start</name>
+        <type>Date</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+        <repeat>N</repeat>
+        <format/>
+        <currency/>
+        <decimal/>
+        <group/>
+        </field>
+      <field>
+        <name>end</name>
+        <type>Date</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+        <repeat>N</repeat>
+        <format/>
+        <currency/>
+        <decimal/>
+        <group/>
+        </field>
+      <field>
+        <name>season</name>
+        <type>String</type>
+        <length>-1</length>
+        <precision>-1</precision>
+        <trim_type>none</trim_type>
+        <repeat>N</repeat>
+        <format/>
+        <currency/>
+        <decimal/>
+        <group/>
+        </field>
+      </fields>
+    <sheets>
+      <sheet>
+        <name>seasons</name>
+        <startrow>0</startrow>
+        <startcol>0</startcol>
+        </sheet>
+      </sheets>
+    <strict_types>Y</strict_types>
+    <error_ignored>N</error_ignored>
+    <error_line_skipped>N</error_line_skipped>
+    <bad_line_files_destination_directory/>
+    <bad_line_files_extension>warning</bad_line_files_extension>
+    <error_line_files_destination_directory/>
+    <error_line_files_extension>error</error_line_files_extension>
+    <line_number_files_destination_directory/>
+    <line_number_files_extension>line</line_number_files_extension>
+     <cluster_schema/>
+    <GUI>
+      <xloc>751</xloc>
+      <yloc>605</yloc>
+      <draw>Y</draw>
+      </GUI>
+    </step>
+
+  <step>
+    <name>Select values</name>
+    <type>SelectValues</type>
+    <description/>
+    <distribute>Y</distribute>
+    <copies>1</copies>
+         <partitioning>
+           <method>none</method>
+           <field_name/>
+           <schema_name/>
+           </partitioning>
+    <fields>      <remove>        <name>Day</name>
+      </remove>      <remove>        <name>start</name>
+      </remove>      <remove>        <name>end</name>
+      </remove>      <meta>        <name>Year</name>
+        <rename>date_year</rename>
+        <type>Integer</type>
+        <length>9</length>
+        <precision>0</precision>
+      </meta>      <meta>        <name>Month</name>
+        <rename>date_month</rename>
+        <type>Integer</type>
+        <length>9</length>
+        <precision>0</precision>
+      </meta>      <meta>        <name>dow</name>
+        <rename>day_of_week</rename>
+        <type>Integer</type>
+        <length>16</length>
+        <precision>2</precision>
+      </meta>      <meta>        <name>doy</name>
+        <rename>day_of_year</rename>
+        <type>Integer</type>
+        <length>16</length>
+        <precision>2</precision>
+      </meta>      <meta>        <name>woy</name>
+        <rename>date_week</rename>
+        <type>Integer</type>
+        <length>16</length>
+        <precision>2</precision>
+      </meta>      <meta>        <name>weekday</name>
+        <rename>weekday_flag</rename>
+        <type>String</type>
+        <length>-2</length>
+        <precision>-2</precision>
+      </meta>      <meta>        <name>dt</name>
+        <rename>date_date</rename>
+        <type>Date</type>
+        <length>-2</length>
+        <precision>-2</precision>
+      </meta>      <meta>        <name>weekend</name>
+        <rename>weekend_flag</rename>
+        <type>String</type>
+        <length>-2</length>
+        <precision>-2</precision>
+      </meta>      <meta>        <name>MonthName</name>
+        <rename>date_month_name</rename>
+        <type>String</type>
+        <length>9</length>
+        <precision>-2</precision>
+      </meta>      <meta>        <name>qoy</name>
+        <rename>date_quarter</rename>
+        <type>Integer</type>
+        <length>16</length>
+        <precision>2</precision>
+      </meta>      <meta>        <name>wsd</name>
+        <rename>week_start_date</rename>
+        <type>Date</type>
+        <length>-2</length>
+        <precision>-2</precision>
+      </meta>      <meta>        <name>wed</name>
+        <rename>week_end_date</rename>
+        <type>Date</type>
+        <length>-2</length>
+        <precision>-2</precision>
+      </meta>      <meta>        <name>yrmth</name>
+        <rename>year_month</rename>
+        <type>String</type>
+        <length>-2</length>
+        <precision>-2</precision>
+      </meta>    </fields>     <cluster_schema/>
+    <GUI>
+      <xloc>535</xloc>
+      <yloc>786</yloc>
+      <draw>Y</draw>
+      </GUI>
+    </step>
+
+  <step>
+    <name>Sort rows</name>
+    <type>SortRows</type>
+    <description/>
+    <distribute>Y</distribute>
+    <copies>1</copies>
+         <partitioning>
+           <method>none</method>
+           <field_name/>
+           <schema_name/>
+           </partitioning>
+      <directory>%%java.io.tmpdir%%</directory>
+      <prefix>out</prefix>
+      <sort_size>5000</sort_size>
+      <compress>N</compress>
+    <fields>
+      <field>
+        <name>Year</name>
+        <ascending>Y</ascending>
+        </field>
+      <field>
+        <name>Month</name>
+        <ascending>Y</ascending>
+        </field>
+      <field>
+        <name>Day</name>
+        <ascending>Y</ascending>
+        </field>
+      </fields>
+     <cluster_schema/>
+    <GUI>
+      <xloc>601</xloc>
+      <yloc>284</yloc>
+      <draw>Y</draw>
+      </GUI>
+    </step>
+
+  <step>
+    <name>Value Mapper</name>
+    <type>ValueMapper</type>
+    <description/>
+    <distribute>Y</distribute>
+    <copies>1</copies>
+         <partitioning>
+           <method>none</method>
+           <field_name/>
+           <schema_name/>
+           </partitioning>
+    <field_to_use>Month</field_to_use>
+    <target_field>MonthName</target_field>
+    <fields>
+      <field>
+        <source_value>1</source_value>
+        <target_value>January</target_value>
+        </field>
+      <field>
+        <source_value>2</source_value>
+        <target_value>Feburary</target_value>
+        </field>
+      <field>
+        <source_value>3</source_value>
+        <target_value>March</target_value>
+        </field>
+      <field>
+        <source_value>4</source_value>
+        <target_value>April</target_value>
+        </field>
+      <field>
+        <source_value>5</source_value>
+        <target_value>May</target_value>
+        </field>
+      <field>
+        <source_value>6</source_value>
+        <target_value>June</target_value>
+        </field>
+      <field>
+        <source_value>7</source_value>
+        <target_value>July</target_value>
+        </field>
+      <field>
+        <source_value>8</source_value>
+        <target_value>August</target_value>
+        </field>
+      <field>
+        <source_value>9</source_value>
+        <target_value>September</target_value>
+        </field>
+      <field>
+        <source_value>10</source_value>
+        <target_value>October</target_value>
+        </field>
+      <field>
+        <source_value>11</source_value>
+        <target_value>November</target_value>
+        </field>
+      <field>
+        <source_value>12</source_value>
+        <target_value>December</target_value>
+        </field>
+      </fields>
+     <cluster_schema/>
+    <GUI>
+      <xloc>531</xloc>
+      <yloc>461</yloc>
+      <draw>Y</draw>
+      </GUI>
+    </step>
+
+  <step>
+    <name>Year number</name>
+    <type>Sequence</type>
+    <description/>
+    <distribute>Y</distribute>
+    <copies>1</copies>
+         <partitioning>
+           <method>none</method>
+           <field_name/>
+           <schema_name/>
+           </partitioning>
+      <valuename>Year</valuename>
+      <use_database>N</use_database>
+      <connection/>
+      <schema/>
+      <seqname>SEQ_</seqname>
+      <use_counter>Y</use_counter>
+      <counter_name/>
+      <start_at>2000</start_at>
+      <increment_by>1</increment_by>
+      <max_value>9999999</max_value>
+     <cluster_schema/>
+    <GUI>
+      <xloc>299</xloc>
+      <yloc>76</yloc>
+      <draw>Y</draw>
+      </GUI>
+    </step>
+
+  <step>
+    <name>day number</name>
+    <type>Sequence</type>
+    <description/>
+    <distribute>Y</distribute>
+    <copies>1</copies>
+         <partitioning>
+           <method>none</method>
+           <field_name/>
+           <schema_name/>
+           </partitioning>
+      <valuename>Day</valuename>
+      <use_database>N</use_database>
+      <connection/>
+      <schema/>
+      <seqname>SEQ_</seqname>
+      <use_counter>Y</use_counter>
+      <counter_name/>
+      <start_at>1</start_at>
+      <increment_by>1</increment_by>
+      <max_value>31</max_value>
+     <cluster_schema/>
+    <GUI>
+      <xloc>299</xloc>
+      <yloc>317</yloc>
+      <draw>Y</draw>
+      </GUI>
+    </step>
+
+  <step>
+    <name>month number</name>
+    <type>Sequence</type>
+    <description/>
+    <distribute>Y</distribute>
+    <copies>1</copies>
+         <partitioning>
+           <method>none</method>
+           <field_name/>
+           <schema_name/>
+           </partitioning>
+      <valuename>Month</valuename>
+      <use_database>N</use_database>
+      <connection/>
+      <schema/>
+      <seqname>SEQ_</seqname>
+      <use_counter>Y</use_counter>
+      <counter_name/>
+      <start_at>1</start_at>
+      <increment_by>1</increment_by>
+      <max_value>12</max_value>
+     <cluster_schema/>
+    <GUI>
+      <xloc>301</xloc>
+      <yloc>200</yloc>
+      <draw>Y</draw>
+      </GUI>
+    </step>
+
+  <step_error_handling>
+  </step_error_handling>
+</transformation>
